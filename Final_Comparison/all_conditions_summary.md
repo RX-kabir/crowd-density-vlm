@@ -36,4 +36,10 @@
 | Claude Sonnet 5.5 | Zero-shot | B | 207.56 | 1237.58 | 36.73 | 76.50 | 77.31 | 1600 |
 | Claude Sonnet 5.5 | Zero-shot + density definition | A | 232.80 | 1551.74 | 41.69 | 78.12 | 79.28 | 1600 |
 | Claude Sonnet 5.5 | Zero-shot + density definition | B | 182.59 | 970.49 | 34.87 | 77.81 | 79.23 | 1600 |
+| Gemma 4 12B | 5-shot | A | 166.92 | 612.04 | 67.40 | 76.50 | 77.74 | 1600 |
+| Gemma 4 12B | 5-shot | B | 240.44 | 1209.14 | 60.93 | 73.69 | 75.42 | 1600 |
+| Gemma 4 12B | Zero-shot | A | 142.88 | 503.84 | 46.26 | 73.50 | 69.07 | 1600 |
+| Gemma 4 12B | Zero-shot | B | 185.20 | 831.80 | 47.44 | 72.81 | 67.95 | 1600 |
+| Gemma 4 12B | Zero-shot + density definition | A | 144.78 | 512.73 | 38.26 | 78.56 | 77.04 | 1600 |
+| Gemma 4 12B | Zero-shot + density definition | B | 178.38 | 746.53 | 46.40 | 78.19 | 76.49 | 1600 |
 | *YOLO baseline (count only)* | — | — | 241.87 | 737.65 | 50.64 | — | — | 1600 |

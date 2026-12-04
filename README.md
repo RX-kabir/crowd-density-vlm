@@ -27,7 +27,8 @@ Every model is tested under the same six conditions (3 prompting strategies × w
 | GPT-6.1 Terra | closed, OpenAI Batch API, medium reasoning effort (non-deterministic) | all 6 conditions done |
 | Claude Haiku 5.5 | closed, Anthropic Message Batches API, medium effort (non-deterministic) | notebooks in `claude_haiku/`; all six conditions done (5-shot, zero-shot, zero-shot + density definition, each A and B) |
 | Claude Sonnet 5.5 | closed, Anthropic Message Batches API, medium effort (non-deterministic) | notebooks in `claude_sonnet/`; all six conditions done (5-shot, zero-shot, zero-shot + density definition, each A and B) |
-| Gemini 3.8 | closed | planned |
+| Gemma 4 12B | open weights, bf16 inference with vLLM on a RunPod A100; greedy direct-answer evaluation on all 1,600 images (comparable with the other models; rows in the table below) plus chain-of-thought (2,048-token reasoning budget, sampled decoding, reasoning text saved in the CSV) on a fixed random subset of 400 images, reported separately | notebooks, results and findings in `gemma4/` and `gemma4_runpod/`; all six conditions done in both modes |
+| Gemini 3.8 Flash | closed, via OpenRouter (ordinary calls; no batch discount), medium reasoning effort (non-deterministic) | notebooks in `gemini/` (direct and chain-of-thought versions of every notebook, tested offline); not yet run |
 | Fine-tuned VLM | to be fine-tuned for density estimation | planned |
 
 The exact prompt text of each condition is in [`prompts/`](prompts/). Full protocol: [docs/experiment_design.md](docs/experiment_design.md).
@@ -76,6 +77,12 @@ All numbers are recomputed from the saved CSVs by [`scripts/summarize_results.py
 | Claude Sonnet 5.5 | Zero-shot | B | 207.56 | 1237.58 | 36.73 | 76.50 | 77.31 | 1600 |
 | Claude Sonnet 5.5 | Zero-shot + density definition | A | 232.80 | 1551.74 | 41.69 | 78.12 | 79.28 | 1600 |
 | Claude Sonnet 5.5 | Zero-shot + density definition | B | 182.59 | 970.49 | 34.87 | 77.81 | 79.23 | 1600 |
+| Gemma 4 12B | 5-shot | A | 166.92 | 612.04 | 67.40 | 76.50 | 77.74 | 1600 |
+| Gemma 4 12B | 5-shot | B | 240.44 | 1209.14 | 60.93 | 73.69 | 75.42 | 1600 |
+| Gemma 4 12B | Zero-shot | A | 142.88 | 503.84 | 46.26 | 73.50 | 69.07 | 1600 |
+| Gemma 4 12B | Zero-shot | B | 185.20 | 831.80 | 47.44 | 72.81 | 67.95 | 1600 |
+| Gemma 4 12B | Zero-shot + density definition | A | 144.78 | 512.73 | 38.26 | 78.56 | 77.04 | 1600 |
+| Gemma 4 12B | Zero-shot + density definition | B | 178.38 | 746.53 | 46.40 | 78.19 | 76.49 | 1600 |
 | *YOLO baseline (count only)* | — | — | 241.87 | 737.65 | 50.64 | — | — | 1600 |
 
 Short reading of the table (details in the findings documents below):
@@ -83,6 +90,7 @@ Short reading of the table (details in the findings documents below):
 - **GPT-6.1 Terra has the lowest MAE and MAPE and the highest density accuracy in every one of the six conditions** (RMSE too, except zero-shot A, where LLaVA's 617 valid counts give a lower RMSE). But it differs from the open models in scale, architecture, serving *and* reasoning, so the gap cannot be attributed to one factor; it is also non-deterministic and was run once per condition.
 - **The YOLO count's value depends on the model and the prompt.** For GPT it cuts MAE by 32.5% in zero-shot but only 1.5% with five labelled examples. Models use it differently: LLaVA and Qwen largely copy it, Gemma barely uses it, GPT treats it as a floor and revises upward.
 - **A written density definition is not a free win:** a small gain for Qwen, a moderate gain for GPT, a reliability backfire for LLaVA and a severe accuracy drop for Gemma (64.69% → 42.50%).
+- **Gemma 4 12B (open, 12B) is competitive with the closed models.** Zero-shot and density-definition Experiment A give the lowest count error of any model except GPT 5-shot (MAE 142.88 and 144.78), and the density definition lifts its accuracy by 5.1 points (73.50% → 78.56%, the largest gain of any model; the same wording cost Gemma 3 22 points). The YOLO count did **not** help it (it hurts in all three conditions), and in 5-shot B it copies YOLO's 300-person cap on big crowds. Chain of thought (400-image subset, reported separately in [`gemma4/Chain_of_Thought/`](gemma4/Chain_of_Thought/Gemma4_ChainOfThought_Findings.md)) improves density accuracy only where no class definition is given (+2.5 to +9.5 points), adds nothing when the definition is present, and makes counts worse at about 150 times the generated tokens.
 - **Always predicting "High" already scores 66.44%** on density, so density accuracy has to be read against that baseline.
 
 ---
@@ -98,7 +106,7 @@ crowd-density-vlm/
 ├── support_mapping/          support_mapping.csv: the five support examples used for every test image
 ├── yolo/                     YOLO baseline predictions / evaluation (+ README with a known issue)
 ├── pipeline/                 notebooks that produced the YOLO predictions and the support mapping
-├── qwen/  llava/  gemma/  gpt/  claude_haiku/  claude_sonnet/
+├── qwen/  llava/  gemma/  gemma4/  gemma4_runpod/  gpt/  claude_haiku/  claude_sonnet/  gemini/
 │   ├── Five_Shot/            notebooks, raw + evaluated CSVs, figures, findings (.md)
 │   ├── Zero_Shot/
 │   └── Zero_Shot_Density/
@@ -120,8 +128,10 @@ crowd-density-vlm/
 | GPT-6.1 Terra | [A](gpt/Five_Shot/GPT_ExperimentA_Findings.md), [B](gpt/Five_Shot/GPT_ExperimentB_Findings.md), [A vs B](gpt/Five_Shot/GPT_A_vs_B_Comparison.md) | [A](gpt/Zero_Shot/GPT_ZeroShot_A_Findings.md), [B](gpt/Zero_Shot/GPT_ZeroShot_B_Findings.md), [A vs B](gpt/Zero_Shot/GPT_ZeroShot_A_vs_B_Comparison.md) | [A](gpt/Zero_Shot_Density/GPT_DensityDef_ZeroShotA_Findings.md), [B](gpt/Zero_Shot_Density/GPT_DensityDef_ZeroShotB_Findings.md) |
 | Claude Haiku 5.5 | [A](claude_haiku/Five_Shot/Haiku_ExperimentA_Findings.md), [B](claude_haiku/Five_Shot/Haiku_ExperimentB_Findings.md), [A vs B](claude_haiku/Five_Shot/Haiku_A_vs_B_Comparison.md) | [A](claude_haiku/Zero_Shot/Haiku_ZeroShot_A_Findings.md), [B](claude_haiku/Zero_Shot/Haiku_ZeroShot_B_Findings.md), [A vs B](claude_haiku/Zero_Shot/Haiku_ZeroShot_A_vs_B_Comparison.md) | [A](claude_haiku/Zero_Shot_Density/Haiku_DensityDef_ZeroShotA_Findings.md), [B](claude_haiku/Zero_Shot_Density/Haiku_DensityDef_ZeroShotB_Findings.md) |
 | Claude Sonnet 5.5 | [A](claude_sonnet/Five_Shot/Sonnet_ExperimentA_Findings.md), [B](claude_sonnet/Five_Shot/Sonnet_ExperimentB_Findings.md), [A vs B](claude_sonnet/Five_Shot/Sonnet_A_vs_B_Comparison.md) | [A](claude_sonnet/Zero_Shot/Sonnet_ZeroShot_A_Findings.md), [B](claude_sonnet/Zero_Shot/Sonnet_ZeroShot_B_Findings.md), [A vs B](claude_sonnet/Zero_Shot/Sonnet_ZeroShot_A_vs_B_Comparison.md) | [A](claude_sonnet/Zero_Shot_Density/Sonnet_DensityDef_ZeroShotA_Findings.md), [B](claude_sonnet/Zero_Shot_Density/Sonnet_DensityDef_ZeroShotB_Findings.md) |
+| Gemma 4 12B | [A and B](gemma4/Five_Shot/Gemma4_FiveShot_Findings.md) | [A and B](gemma4/Zero_Shot/Gemma4_ZeroShot_Findings.md) | [A and B](gemma4/Zero_Shot_Density/Gemma4_DensityDef_ZeroShot_Findings.md) |
+| Gemma 4 12B, chain of thought (400 images) | [all six conditions](gemma4/Chain_of_Thought/Gemma4_ChainOfThought_Findings.md) | | |
 
-Cross-model reports: [Final_Comparison/Final_CrossModel_AllConditions_Findings.md](Final_Comparison/Final_CrossModel_AllConditions_Findings.md) (Qwen / LLaVA / Gemma, 12 conditions) and [Final_Comparison/DensityDef_CrossModel_Synthesis.md](Final_Comparison/DensityDef_CrossModel_Synthesis.md). **These two reports have not yet been updated to include GPT-6.1 Terra, Claude Haiku 5.5 and Claude Sonnet 5.5**; the table above already does.
+Cross-model reports: [Final_Comparison/Final_CrossModel_AllConditions_Findings.md](Final_Comparison/Final_CrossModel_AllConditions_Findings.md) (Qwen / LLaVA / Gemma, 12 conditions) and [Final_Comparison/DensityDef_CrossModel_Synthesis.md](Final_Comparison/DensityDef_CrossModel_Synthesis.md). **These two reports have not yet been updated to include GPT-6.1 Terra, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemma 4 12B**; the table above already does. A Gemma 4 direct-vs-chain-of-thought table is in [Final_Comparison/gemma4_direct_vs_cot_summary.md](Final_Comparison/gemma4_direct_vs_cot_summary.md).
 
 ---
 

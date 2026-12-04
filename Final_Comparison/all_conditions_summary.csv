@@ -35,3 +35,9 @@ Claude Sonnet 5.5,Zero-shot,A,no,claude_sonnet/Zero_Shot/sonnet_experiment_A_zer
 Claude Sonnet 5.5,Zero-shot,B,yes,claude_sonnet/Zero_Shot/sonnet_experiment_B_zeroshot_evaluated.csv,False,1600,207.56,1237.58,36.73,1600,76.5,83.85,76.5,77.31
 Claude Sonnet 5.5,Zero-shot + density definition,A,no,claude_sonnet/Zero_Shot_Density/sonnet_experiment_A_zeroshot_densitydef_evaluated.csv,False,1600,232.8,1551.74,41.69,1600,78.12,83.31,78.12,79.28
 Claude Sonnet 5.5,Zero-shot + density definition,B,yes,claude_sonnet/Zero_Shot_Density/sonnet_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,182.59,970.49,34.87,1600,77.81,83.36,77.81,79.23
+Gemma 4 12B,5-shot,A,no,gemma4/Five_Shot/gemma4_experiment_A_evaluated.csv,False,1600,166.92,612.04,67.4,1600,76.5,79.88,76.5,77.74
+Gemma 4 12B,5-shot,B,yes,gemma4/Five_Shot/gemma4_experiment_B_evaluated.csv,False,1600,240.44,1209.14,60.93,1600,73.69,79.22,73.69,75.42
+Gemma 4 12B,Zero-shot,A,no,gemma4/Zero_Shot/gemma4_experiment_A_zeroshot_evaluated.csv,False,1600,142.88,503.84,46.26,1600,73.5,72.24,73.5,69.07
+Gemma 4 12B,Zero-shot,B,yes,gemma4/Zero_Shot/gemma4_experiment_B_zeroshot_evaluated.csv,False,1600,185.2,831.8,47.44,1600,72.81,70.82,72.81,67.95
+Gemma 4 12B,Zero-shot + density definition,A,no,gemma4/Zero_Shot_Density/gemma4_experiment_A_zeroshot_densitydef_evaluated.csv,False,1600,144.78,512.73,38.26,1600,78.56,79.2,78.56,77.04
+Gemma 4 12B,Zero-shot + density definition,B,yes,gemma4/Zero_Shot_Density/gemma4_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,178.38,746.53,46.4,1600,78.19,78.56,78.19,76.49

@@ -27,7 +27,9 @@ MODELS = {            # display name -> folder (file prefix = folder name unless
     "Gemma 3 (4B)": "gemma",
     "GPT-6.1 Terra": "gpt",
     "Claude Haiku 5.5": "claude_haiku",
-    "Claude Sonnet 5.5": "claude_sonnet",   # picked up automatically once its CSVs exist
+    "Claude Sonnet 5.5": "claude_sonnet",
+    "Gemma 4 12B": "gemma4",
+    "Gemini 3.8 Flash": "gemini",        # picked up automatically once its CSVs exist
 }
 PREFIX = {"claude_haiku": "haiku", "claude_sonnet": "sonnet"}
 CONDITIONS = [        # (label, folder candidates, A file, B file)

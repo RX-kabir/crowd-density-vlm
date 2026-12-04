@@ -28,6 +28,12 @@ Run the notebook of the condition you want from `<model>/<condition>/` on a GPU 
 ## 4b. Claude Haiku 5.5 and Sonnet 5.5 (Colab, CPU runtime)
 Same flow as GPT, with the Colab Secret `ANTHROPIC_API_KEY` and the Message Batches API; see [`../claude_haiku/README.md`](../claude_haiku/README.md) and [`../claude_sonnet/README.md`](../claude_sonnet/README.md) (identical notebooks, different model and prices). The batch queue limit is counted in requests (200,000 on the Start tier), so nothing is held back; the only size limit is 256 MB per batch (the notebooks split into files of at most 200 MB).
 
+## 4c. Gemini 3.8 Flash via OpenRouter (Colab, CPU runtime)
+Same flow, with the Colab Secret `OPENROUTER_API_KEY`; see [`../gemini/README.md`](../gemini/README.md). OpenRouter's Batch API does not accept base64 images, so the notebooks make ordinary parallel calls and save every answer to Drive as it arrives (resumable), at the standard price.
+
+## 4d. Gemma 4 12B (Colab A100 GPU runtime)
+vLLM inference in bf16 (about 27 GB of GPU memory: an A100 40 GB is needed; the first run installs a vLLM build and restarts the session). Every notebook runs in chain-of-thought mode by default (reasoning budget, sampled decoding, reasoning saved to the CSV); `THINKING = False` gives the greedy direct-answer evaluation on all 1,600 images; chain-of-thought mode runs a fixed random 400-image subset (`N_COT_SAMPLE`, seed 42). See [`../gemma4/README.md`](../gemma4/README.md); a RunPod (plain JupyterLab) version of the same notebooks is in [`../gemma4_runpod/`](../gemma4_runpod/README.md).
+
 ## 5. Statistics, figures and summary
 - `python scripts/summarize_results.py` — headline table (`Final_Comparison/all_conditions_summary.*`).
 - `python scripts/extract_prompts.py` — rewrites `prompts/*.txt` from the notebooks.
