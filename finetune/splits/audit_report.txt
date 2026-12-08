@@ -1,0 +1,37 @@
+== train: 2272 rows
+   missing images 0, unlisted images 0, duplicate ids 0, bad labels 0, bad counts 0
+   image_labels.txt: rows 2272, only in one file 0, count differs 0
+   density counts L/M/H: 208 / 590 / 1474
+== val: 500 rows
+   missing images 0, unlisted images 0, duplicate ids 0, bad labels 0, bad counts 0
+   image_labels.txt: rows 500, only in one file 0, count differs 0
+   density counts L/M/H: 33 / 144 / 323
+== test: 1600 rows
+   missing images 0, unlisted images 0, duplicate ids 0, bad labels 0, bad counts 0
+   image_labels.txt: rows 1600, only in one file 0, count differs 0
+   density counts L/M/H: 222 / 315 / 1063
+== test labels vs data/test_labels.csv: 1600 matched of 1600, rows that differ: 0
+== reading every image (size, hash)
+   train: width 169-1000-8580, height 107-640-4914 (min-median-max); greyscale/RGBA checked on load
+   train: exact duplicate images inside the split: 0
+   val: width 300-1000-7295, height 206-625-3840 (min-median-max); greyscale/RGBA checked on load
+   val: exact duplicate images inside the split: 0
+   test: width 232-1000-10088, height 130-613-5760 (min-median-max); greyscale/RGBA checked on load
+   test: exact duplicate images inside the split: 0
+== leakage train/val: shared filenames 0, shared image contents 0
+== leakage train/test: shared filenames 0, shared image contents 0
+== leakage val/test: shared filenames 0, shared image contents 0
+== person count by density class (manual labels, not a threshold)
+   train Low    n= 208  count min     0 p5     3 median    20 p95   207 max    571
+   train Medium n= 590  count min     4 p5    14 median    60 p95   389 max   8091
+   train High   n=1474  count min     4 p5    25 median   165 p95  2196 max  25791
+   val   Low    n=  33  count min     2 p5     2 median    10 p95    47 max     56
+   val   Medium n= 144  count min     8 p5    13 median    41 p95   270 max   1402
+   val   High   n= 323  count min    11 p5    22 median   145 p95  1847 max   5929
+   test  Low    n= 222  count min     0 p5     2 median    20 p95   111 max   2842
+   test  Medium n= 315  count min     9 p5    20 median    61 p95   412 max   2397
+   test  High   n=1063  count min     5 p5    26 median   180 p95  1582 max   9059
+== train.csv 'confusion' column: non-empty in 249 rows (ignored for training, as agreed)
+== 5-shot support images: 2207 distinct ids, 2207 are train images, 0 are test images
+
+TOTAL PROBLEMS: 0

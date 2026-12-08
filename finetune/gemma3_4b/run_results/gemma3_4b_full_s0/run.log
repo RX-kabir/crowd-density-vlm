@@ -1,0 +1,56 @@
+13:46:05 GPU NVIDIA GeForce RTX 3090, model google/gemma-3-4b-it, run folder /home/deeplearning01/crowd/finetune/runs/gemma3_4b_full_s0
+13:46:06 {'fit': 1817, 'holdout_val': 455, 'official_val': 500}
+13:46:12 loaded 1817 images at 896x896 in 6s (4.4 GB)
+13:46:13 loaded 455 images at 896x896 in 2s (1.1 GB)
+13:46:15 loaded 500 images at 896x896 in 2s (1.2 GB)
+13:46:18 prompt text: '<bos><start_of_turn>user\n<start_of_image>Classify the crowd density in this image as Low, Medium or High. Answer with one word.<end_of_turn>\n<start_of_turn>model\n'
+13:46:18 label first-token ids {'Low': 26834, 'Medium': 49074, 'High': 13238} | answer token ids {0: [26834, 106], 1: [49074, 106], 2: [13238, 106]}
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights:   1%|          | 11/883 [00:00<00:08, 108.12it/s]Loading weights:   8%|▊         | 69/883 [00:00<00:02, 381.51it/s]Loading weights:  15%|█▌        | 133/883 [00:00<00:01, 482.85it/s]Loading weights:  21%|██        | 182/883 [00:00<00:01, 427.13it/s]Loading weights:  27%|██▋       | 239/883 [00:00<00:01, 467.34it/s]Loading weights:  34%|███▍      | 304/883 [00:00<00:01, 521.89it/s]Loading weights:  42%|████▏     | 369/883 [00:00<00:00, 559.46it/s]Loading weights:  49%|████▉     | 433/883 [00:00<00:00, 583.34it/s]Loading weights:  93%|█████████▎| 825/883 [00:00<00:00, 1594.62it/s]Loading weights: 100%|██████████| 883/883 [00:00<00:00, 914.16it/s] 
+13:48:30 trainable LoRA parameters: 29.8 M (rank 16, language model only; vision tower and projector frozen)
+/mnt/Data/conda/envs/crowd/lib/python3.11/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+13:52:13 [epoch 0, untuned] holdout acc 70.8 macro-F1 44.1 recall L/M/H 0/49/89, predicted High 73%
+13:59:31 epoch 1 step 10/113 loss 1.5219
+14:04:00 epoch 1 step 20/113 loss 0.9179
+14:08:28 epoch 1 step 30/113 loss 0.7267
+14:12:56 epoch 1 step 40/113 loss 0.6321
+14:17:24 epoch 1 step 50/113 loss 0.5638
+14:21:52 epoch 1 step 60/113 loss 0.5118
+14:26:20 epoch 1 step 70/113 loss 0.4730
+14:30:48 epoch 1 step 80/113 loss 0.4422
+14:35:17 epoch 1 step 90/113 loss 0.4246
+14:39:45 epoch 1 step 100/113 loss 0.4036
+14:44:14 epoch 1 step 110/113 loss 0.3875
+14:51:53 [epoch 1/3, train loss 0.3860] holdout acc 82.0 macro-F1 73.4 recall L/M/H 74/45/98, predicted High 75%
+14:58:34 epoch 2 step 10/113 loss 0.1766
+15:03:03 epoch 2 step 20/113 loss 0.1682
+15:07:31 epoch 2 step 30/113 loss 0.1565
+15:12:00 epoch 2 step 40/113 loss 0.1633
+15:16:29 epoch 2 step 50/113 loss 0.1620
+15:20:57 epoch 2 step 60/113 loss 0.1669
+15:25:25 epoch 2 step 70/113 loss 0.1648
+15:29:54 epoch 2 step 80/113 loss 0.1640
+15:34:23 epoch 2 step 90/113 loss 0.1603
+15:38:52 epoch 2 step 100/113 loss 0.1543
+15:43:20 epoch 2 step 110/113 loss 0.1596
+15:50:48 [epoch 2/3, train loss 0.1592] holdout acc 83.1 macro-F1 79.1 recall L/M/H 79/81/84, predicted High 57%
+15:57:30 epoch 3 step 10/113 loss 0.1249
+16:01:58 epoch 3 step 20/113 loss 0.1191
+16:06:26 epoch 3 step 30/113 loss 0.1121
+16:10:54 epoch 3 step 40/113 loss 0.1155
+16:15:22 epoch 3 step 50/113 loss 0.1057
+16:19:50 epoch 3 step 60/113 loss 0.0970
+16:24:18 epoch 3 step 70/113 loss 0.0922
+16:28:46 epoch 3 step 80/113 loss 0.0934
+16:33:14 epoch 3 step 90/113 loss 0.0925
+16:37:42 epoch 3 step 100/113 loss 0.0900
+16:42:10 epoch 3 step 110/113 loss 0.0875
+16:49:29 [epoch 3/3, train loss 0.0869] holdout acc 84.6 macro-F1 78.5 recall L/M/H 76/69/92, predicted High 65%
+16:49:29 selected epoch 2 (holdout macro-F1 79.1)
+16:57:17 
+        role         variant   n  accuracy  ci95_low  ci95_high  f1_macro  f1_weighted  balanced_acc  recall_low  recall_medium  recall_high  pct_predicted_high
+ holdout_val             raw 455     83.08      79.6       86.4     79.08        83.76         81.44        78.6           81.4         84.4                57.1
+ holdout_val prior-corrected 455     83.30      79.6       86.8     79.87        83.89         84.79        92.9           77.1         84.4                57.1
+official_val             raw 500     78.40      74.6       81.8     70.74        79.32         79.33        90.9           63.2         83.9                58.0
+official_val prior-corrected 500     77.00      73.2       80.6     68.34        78.07         78.49        93.9           57.6         83.9                58.0
+16:57:17 done

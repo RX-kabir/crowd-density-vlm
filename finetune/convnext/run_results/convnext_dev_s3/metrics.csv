@@ -1,0 +1,5 @@
+run,role,variant,n,accuracy,ci95_low,ci95_high,f1_macro,f1_weighted,balanced_acc,recall_low,recall_medium,recall_high,pct_predicted_high
+convnext convnext_tiny.fb_in22k_ft_in1k subset100 seed3,holdout_val,raw,455,83.74,80.2,87.0,75.15,83.13,73.8,64.3,61.9,95.3,69.9
+convnext convnext_tiny.fb_in22k_ft_in1k subset100 seed3,holdout_val,prior-corrected,455,78.68,74.7,82.2,69.24,79.12,78.02,97.6,48.3,88.1,61.3
+convnext convnext_tiny.fb_in22k_ft_in1k subset100 seed3,official_val,raw,500,84.6,81.4,87.8,75.54,84.68,80.85,84.8,63.9,93.8,66.0
+convnext convnext_tiny.fb_in22k_ft_in1k subset100 seed3,official_val,prior-corrected,500,71.8,67.6,75.6,58.21,73.78,71.05,90.9,36.8,85.4,58.8

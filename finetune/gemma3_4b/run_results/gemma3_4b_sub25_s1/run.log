@@ -1,0 +1,29 @@
+21:07:26 GPU NVIDIA GeForce RTX 3090, model google/gemma-3-4b-it, run folder /home/deeplearning01/crowd/finetune/runs/gemma3_4b_sub25_s1
+21:07:27 {'fit': 454, 'holdout_val': 455, 'official_val': 500}
+21:07:30 loaded 454 images at 896x896 in 2s (1.1 GB)
+21:07:32 loaded 455 images at 896x896 in 2s (1.1 GB)
+21:07:33 loaded 500 images at 896x896 in 2s (1.2 GB)
+21:07:36 prompt text: '<bos><start_of_turn>user\n<start_of_image>Classify the crowd density in this image as Low, Medium or High. Answer with one word.<end_of_turn>\n<start_of_turn>model\n'
+21:07:36 label first-token ids {'Low': 26834, 'Medium': 49074, 'High': 13238} | answer token ids {0: [26834, 106], 1: [49074, 106], 2: [13238, 106]}
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights:   7%|▋         | 64/883 [00:00<00:01, 636.63it/s]Loading weights:  14%|█▍        | 128/883 [00:00<00:01, 416.06it/s]Loading weights:  20%|█▉        | 174/883 [00:00<00:01, 366.98it/s]Loading weights:  24%|██▍       | 213/883 [00:00<00:01, 369.59it/s]Loading weights:  29%|██▊       | 252/883 [00:00<00:01, 371.94it/s]Loading weights:  33%|███▎      | 291/883 [00:00<00:01, 360.86it/s]Loading weights:  40%|████      | 354/883 [00:00<00:01, 431.93it/s]Loading weights:  47%|████▋     | 419/883 [00:00<00:00, 487.06it/s]Loading weights:  79%|███████▊  | 695/883 [00:01<00:00, 1142.16it/s]Loading weights: 100%|██████████| 883/883 [00:01<00:00, 790.11it/s] 
+21:09:40 trainable LoRA parameters: 29.8 M (rank 16, language model only; vision tower and projector frozen)
+/mnt/Data/conda/envs/crowd/lib/python3.11/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+21:13:23 [epoch 0, untuned] holdout acc 70.8 macro-F1 44.1 recall L/M/H 0/49/89, predicted High 73%
+21:19:53 epoch 1 step 10/28 loss 1.0740
+21:24:21 epoch 1 step 20/28 loss 0.7519
+21:33:50 [epoch 1/3, train loss 0.6108] holdout acc 76.9 macro-F1 64.1 recall L/M/H 48/32/99, predicted High 83%
+21:40:22 epoch 2 step 10/28 loss 0.2287
+21:44:51 epoch 2 step 20/28 loss 0.2249
+21:54:23 [epoch 2/3, train loss 0.2227] holdout acc 81.1 macro-F1 72.9 recall L/M/H 64/49/96, predicted High 75%
+22:00:56 epoch 3 step 10/28 loss 0.1679
+22:05:25 epoch 3 step 20/28 loss 0.1383
+22:14:56 [epoch 3/3, train loss 0.1416] holdout acc 81.5 macro-F1 73.9 recall L/M/H 62/63/92, predicted High 68%
+22:14:57 selected epoch 3 (holdout macro-F1 73.9)
+22:22:47 
+        role         variant   n  accuracy  ci95_low  ci95_high  f1_macro  f1_weighted  balanced_acc  recall_low  recall_medium  recall_high  pct_predicted_high
+ holdout_val             raw 455     81.54      77.8       85.1     73.92        81.20         72.16        61.9           62.7         91.9                67.7
+ holdout_val prior-corrected 455     83.08      79.6       86.4     77.65        82.97         79.93        85.7           63.6         90.5                64.8
+official_val             raw 500     80.80      77.2       84.2     73.07        81.00         80.84        93.9           59.7         88.9                63.0
+official_val prior-corrected 500     78.00      74.2       81.4     68.53        78.47         78.89        97.0           52.1         87.6                61.8
+22:22:47 done

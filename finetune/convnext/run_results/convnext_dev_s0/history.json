@@ -1,0 +1,86 @@
+[
+ {
+  "epoch": 1,
+  "train_loss": 0.854763177888734,
+  "holdout_acc": 78.9010989010989,
+  "holdout_f1_macro": 55.861831518615276,
+  "holdout_balanced_acc": 56.674737691686836
+ },
+ {
+  "epoch": 2,
+  "train_loss": 0.6837816408702305,
+  "holdout_acc": 80.0,
+  "holdout_f1_macro": 66.64886207024993,
+  "holdout_balanced_acc": 62.35404896421846
+ },
+ {
+  "epoch": 3,
+  "train_loss": 0.6067305244505405,
+  "holdout_acc": 80.65934065934066,
+  "holdout_f1_macro": 72.60673318093124,
+  "holdout_balanced_acc": 71.8724778046812
+ },
+ {
+  "epoch": 4,
+  "train_loss": 0.5584853073315961,
+  "holdout_acc": 81.97802197802197,
+  "holdout_f1_macro": 73.72589982770754,
+  "holdout_balanced_acc": 72.03658864675815
+ },
+ {
+  "epoch": 5,
+  "train_loss": 0.5055185141307967,
+  "holdout_acc": 81.53846153846153,
+  "holdout_f1_macro": 71.16625829956014,
+  "holdout_balanced_acc": 69.09604519774011
+ },
+ {
+  "epoch": 6,
+  "train_loss": 0.4664798953703472,
+  "holdout_acc": 81.97802197802197,
+  "holdout_f1_macro": 70.70741089705467,
+  "holdout_balanced_acc": 67.44417541027711
+ },
+ {
+  "epoch": 7,
+  "train_loss": 0.4258932290332658,
+  "holdout_acc": 82.19780219780219,
+  "holdout_f1_macro": 71.57997804928327,
+  "holdout_balanced_acc": 68.58218993812214
+ },
+ {
+  "epoch": 8,
+  "train_loss": 0.4036467357405594,
+  "holdout_acc": 83.73626373626374,
+  "holdout_f1_macro": 75.70444905946822,
+  "holdout_balanced_acc": 74.31261770244821
+ },
+ {
+  "epoch": 9,
+  "train_loss": 0.3838797334049429,
+  "holdout_acc": 81.97802197802197,
+  "holdout_f1_macro": 72.565011961047,
+  "holdout_balanced_acc": 71.36400322841
+ },
+ {
+  "epoch": 10,
+  "train_loss": 0.3766138537653855,
+  "holdout_acc": 80.87912087912088,
+  "holdout_f1_macro": 70.88383316888859,
+  "holdout_balanced_acc": 69.09604519774011
+ },
+ {
+  "epoch": 11,
+  "train_loss": 0.37344961134450777,
+  "holdout_acc": 81.97802197802197,
+  "holdout_f1_macro": 71.70739788133746,
+  "holdout_balanced_acc": 69.66370729082594
+ },
+ {
+  "epoch": 12,
+  "train_loss": 0.3712479972413608,
+  "holdout_acc": 82.19780219780219,
+  "holdout_f1_macro": 71.9547942911611,
+  "holdout_balanced_acc": 69.94619316653215
+ }
+]

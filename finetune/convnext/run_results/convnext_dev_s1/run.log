@@ -1,0 +1,25 @@
+01:37:37 device cuda (NVIDIA GeForce RTX 3090), run folder /home/deeplearning01/crowd/finetune/runs/convnext_dev_s1
+01:37:38 {'fit': 1817, 'holdout_val': 455, 'official_val': 500}
+01:37:42 loaded 1817 images at 384x384 in 4s (0.8 GB)
+01:37:43 loaded 455 images at 384x384 in 1s (0.2 GB)
+01:37:44 loaded 500 images at 384x384 in 1s (0.2 GB)
+01:37:54 epoch 1/12 loss 0.900 | holdout acc 76.7 macro-F1 58.2 recall L/M/H 17/68/89
+01:38:04 epoch 2/12 loss 0.666 | holdout acc 79.6 macro-F1 68.6 recall L/M/H 45/64/91
+01:38:13 epoch 3/12 loss 0.594 | holdout acc 79.8 macro-F1 67.4 recall L/M/H 52/53/95
+01:38:22 epoch 4/12 loss 0.541 | holdout acc 80.4 macro-F1 73.8 recall L/M/H 71/65/88
+01:38:31 epoch 5/12 loss 0.500 | holdout acc 81.5 macro-F1 70.0 recall L/M/H 48/57/96
+01:38:40 epoch 6/12 loss 0.456 | holdout acc 81.5 macro-F1 70.1 recall L/M/H 43/61/95
+01:38:49 epoch 7/12 loss 0.429 | holdout acc 82.9 macro-F1 74.4 recall L/M/H 57/69/92
+01:38:59 epoch 8/12 loss 0.410 | holdout acc 82.6 macro-F1 71.8 recall L/M/H 48/64/95
+01:39:08 epoch 9/12 loss 0.381 | holdout acc 83.1 macro-F1 75.1 recall L/M/H 71/64/93
+01:39:17 epoch 10/12 loss 0.370 | holdout acc 82.4 macro-F1 72.3 recall L/M/H 50/67/93
+01:39:26 epoch 11/12 loss 0.369 | holdout acc 82.6 macro-F1 72.6 recall L/M/H 52/64/94
+01:39:35 epoch 12/12 loss 0.364 | holdout acc 82.9 macro-F1 72.5 recall L/M/H 50/66/94
+01:39:36 best epoch 9 (holdout macro-F1 75.1)
+01:39:37 
+        role         variant   n  accuracy  ci95_low  ci95_high  f1_macro  f1_weighted  balanced_acc  recall_low  recall_medium  recall_high  pct_predicted_high
+ holdout_val             raw 455     83.08      79.6       86.4     75.13        82.89         75.84        71.4           63.6         92.5                66.4
+ holdout_val prior-corrected 455     82.20      78.5       85.5     73.56        81.86         78.12        88.1           53.4         92.9                66.2
+official_val             raw 500     79.20      75.4       82.8     68.38        79.88         75.09        78.8           57.6         88.9                62.0
+official_val prior-corrected 500     74.80      70.6       78.6     61.88        75.69         73.37        90.9           41.0         88.2                61.4
+01:39:37 done

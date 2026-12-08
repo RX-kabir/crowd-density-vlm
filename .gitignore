@@ -2,6 +2,7 @@
 Phase5_Input/
 Phase5_Input.zip
 dataset/
+JHU-CROWD++/
 yolo_env/
 *.zip
 *.pt
@@ -22,3 +23,6 @@ __pycache__/
 Untitled*.ipynb
 .DS_Store
 Thumbs.db
+
+# training runs (weights, logs, per-run outputs): copy results back with `lab_pc.sh pack`
+finetune/runs/

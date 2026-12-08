@@ -1,0 +1,8 @@
+model,prompt,n,accuracy,ci95_low,ci95_high,f1_weighted,f1_macro,balanced_acc,recall_low,recall_medium,recall_high,pct_predicted_high
+Gemma 3 4B,5-shot,1600,69.0,66.6,71.3,67.15,47.47,50.55,6.8,60.3,84.6,65.4
+Gemma 3 4B,zero-shot,1600,64.69,62.4,67.1,63.17,42.53,47.67,1.8,62.9,78.4,60.8
+Gemma 3 4B,zero-shot + definition,1600,42.5,40.1,44.8,42.85,30.97,42.78,0.9,90.5,37.0,26.7
+Gemma 4 12B,5-shot,1600,76.5,74.3,78.5,77.74,70.06,71.23,68.9,62.5,82.2,59.7
+Gemma 4 12B,zero-shot,1600,73.5,71.3,75.6,69.07,51.99,49.04,27.5,21.0,98.7,83.6
+Gemma 4 12B,zero-shot + definition,1600,78.56,76.6,80.6,77.04,64.72,60.77,41.4,44.4,96.4,75.5
+always answer High,-,1600,66.44,,,,26.6,33.3,0.0,0.0,100.0,100.0
