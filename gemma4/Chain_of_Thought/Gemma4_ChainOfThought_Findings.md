@@ -81,6 +81,10 @@ The mean absolute error and RMSE of the reasoning runs are dominated by a few ru
 
 For the 51–81% of images where reasoning was cut by the budget, the count in the answer is an artifact of where the cut fell, so **count metrics of the cut rows should not be read as a counting ability of the model**. The density label is more robust: the model often has its classification clear before the enumeration is finished.
 
+**With vs without the YOLO count under reasoning:** see [`Gemma4_CoT_YOLO_Count_Effect.md`](Gemma4_CoT_YOLO_Count_Effect.md): no change in density accuracy (while it hurt direct 5-shot answers), a better typical counting error, answers that revise the YOLO number instead of copying it, shorter reasoning.
+
+**Patterns in the reasoning text** (the supervisor's question): see [`Gemma4_ReasoningPatterns.md`](Gemma4_ReasoningPatterns.md): a fixed template that changes with the prompt, three counting strategies chosen by crowd size, guessing numbers for crowds that cannot be counted, invented consecutive numbers, restarting recounts, and copying the density definition into the reasoning.
+
 ## 5. Conclusions for the Write-Up
 
 1. **Chain of thought is not an accuracy upgrade for this task.** It helps density classification when the prompt lacks a class definition (+2.5 to +9.5 points; only the 5-shot B gain is significant) and does nothing when the definition is in the prompt; it does not help Medium crowds; it makes counts worse, at about 150 times the generated tokens.
@@ -89,4 +93,4 @@ For the 51–81% of images where reasoning was cut by the budget, the count in t
 
 ## 6. Caveats
 
-Sampling vs greedy differ between the two modes; a single run per condition; 400 images per condition; reasoning budget 2,048 tokens (chosen for cost; an unlimited budget might change the finished-by-itself shares and the conclusions about counts); the reasoning text itself (`thinking` column) has not been analysed beyond enumeration length and forced/finished status.
+Sampling vs greedy differ between the two modes; a single run per condition; 400 images per condition; reasoning budget 2,048 tokens (chosen for cost; an unlimited budget might change the finished-by-itself shares and the conclusions about counts); the reasoning text is analysed in [`Gemma4_ReasoningPatterns.md`](Gemma4_ReasoningPatterns.md) (keyword counts on all 2,400 traces, no systematic manual reading).

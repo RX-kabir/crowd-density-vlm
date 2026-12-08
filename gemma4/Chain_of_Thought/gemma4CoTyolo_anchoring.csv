@@ -1,0 +1,13 @@
+cond,run,within10,exact,med_ratio,med_abs_dev
+5-shot,CoT A,6.25,1.25,2.98,199.0
+5-shot,CoT B,21.5,12.25,2.13,113.33
+5-shot,Direct A,10.0,2.25,2.19,121.43
+5-shot,Direct B,44.75,7.75,1.14,14.0
+Zero-shot,CoT A,10.0,2.25,1.88,87.95
+Zero-shot,CoT B,25.5,15.0,1.76,76.48
+Zero-shot,Direct A,12.75,3.25,1.68,67.56
+Zero-shot,Direct B,28.5,5.0,1.55,54.69
+ZS+def,CoT A,9.25,2.25,2.41,143.76
+ZS+def,CoT B,27.5,16.0,1.67,67.48
+ZS+def,Direct A,11.5,3.25,1.74,74.26
+ZS+def,Direct B,29.5,5.5,1.48,48.17

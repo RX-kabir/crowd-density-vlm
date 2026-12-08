@@ -1,0 +1,13 @@
+cond,yolo_quality,mode,n,medAPE_A,medAPE_B,MAE_A,MAE_B
+5-shot,YOLO about right,CoT,135,46.55,16.81,92.49,34.2
+5-shot,YOLO about right,Direct,135,24.36,14.44,35.73,23.54
+5-shot,YOLO too low (<60% of true),CoT,264,44.22,47.2,443.66,289.61
+5-shot,YOLO too low (<60% of true),Direct,264,36.53,49.16,324.98,485.48
+Zero-shot,YOLO about right,CoT,135,23.26,16.33,55.21,24.54
+Zero-shot,YOLO about right,Direct,135,24.36,14.29,39.59,23.24
+Zero-shot,YOLO too low (<60% of true),CoT,264,39.47,39.4,405.89,593.27
+Zero-shot,YOLO too low (<60% of true),Direct,264,31.81,36.63,227.06,313.43
+ZS+def,YOLO about right,CoT,135,20.0,15.38,96.4,32.37
+ZS+def,YOLO about right,Direct,135,21.74,14.44,36.21,23.13
+ZS+def,YOLO too low (<60% of true),CoT,264,35.95,39.06,578.52,620.09
+ZS+def,YOLO too low (<60% of true),Direct,264,29.92,37.31,223.34,296.66
