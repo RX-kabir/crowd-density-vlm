@@ -28,10 +28,11 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
-def load_manifest(data_root):
+def load_manifest(data_root, with_test=True):
+    """with_test=False: the test images need not exist (a pod package without them); roles other than test are always checked."""
     man = pd.read_csv(HERE / "splits" / "manifest.csv", dtype={"id": str})
     man["path"] = man["image"].map(lambda r: str(Path(data_root) / r))
-    missing = [p for p in man.path if not Path(p).exists()]
+    missing = [p for p, r in zip(man.path, man.role) if (with_test or r != "test") and not Path(p).exists()]
     if missing:
         sys.exit(f"{len(missing)} images from the manifest are missing under {data_root} (first: {missing[0]}). "
                  f"Check --data-root: it must be the folder that contains train/, val/ and test/.")

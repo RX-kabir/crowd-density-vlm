@@ -60,6 +60,18 @@ Most errors are between neighbouring classes (mean confusion matrices, rows = tr
 
 About 35-40% of Low images are called Medium and about 30% of Medium images are called High. Neither model confuses Low with High often, and the two families make the same kind of mistakes.
 
+## Follow-up: Gemma 4 12B (same split, prompt and once-only test rule)
+
+The sections above are about Gemma 3 4B and ConvNeXt. Gemma 4 12B was fine-tuned afterwards; full tables, statistics and caveats are in [`Gemma4_12B_FineTune_Findings.md`](Gemma4_12B_FineTune_Findings.md).
+
+| Model | Runs | Test accuracy % (mean, sd) | Macro-F1 % | Balanced acc. % | Recall Low / Medium / High % |
+|---|---|---|---|---|---|
+| Gemma 4 12B, not fine-tuned (same prompt) | 1 | 74.75 | 54.33 | 51.0 | 33 / 20 / 100 |
+| Gemma 4 12B + LoRA, 25% of train data | 3 seeds | **83.19** (0.47) | 74.88 | 73.0 | 58 / 68 / 93 |
+| Gemma 4 12B + LoRA, all train data | 3 seeds | **83.81** (0.39) | 76.40 | 75.1 | 63 / 70 / 92 |
+
+Its lead over Gemma 3 4B (1.3 to 1.7 points) is not significant with three seeds each. Unlike Gemma 3, with all data it beats ConvNeXt-tiny (by 1.9 points, Welch p = 0.002).
+
 ## Caveats
 
 - Three seeds (Gemma 25%, Gemma all data, ConvNeXt 25%) and five (ConvNeXt full) give only rough variances; the untuned model is a single run.

@@ -7,7 +7,7 @@ This repository benchmarks vision-language models (VLMs) on two tasks over the *
 1. **Crowd counting** — predict the exact number of people (metrics: MAE, RMSE, MAPE).
 2. **Crowd-density classification** — predict Low / Medium / High (0 / 1 / 2) (metrics: accuracy, weighted precision / recall / F1).
 
-Every model is tested under the same six conditions (3 prompting strategies × with / without an auxiliary YOLO count), against a YOLO-only counting baseline. A **fine-tuned Gemma 3 4B** (LoRA) and a vision-only ConvNeXt control for density classification are in [`finetune/`](finetune/README.md). Planned next: Gemini, a fine-tuned Gemma 4 12B and the cross-model report update (see [docs/ROADMAP.md](docs/ROADMAP.md)).
+Every model is tested under the same six conditions (3 prompting strategies × with / without an auxiliary YOLO count), against a YOLO-only counting baseline. **Fine-tuned Gemma 3 4B and Gemma 4 12B** (LoRA) and a vision-only ConvNeXt control for density classification are in [`finetune/`](finetune/README.md). Planned next: Gemini and the cross-model report update (see [docs/ROADMAP.md](docs/ROADMAP.md)).
 
 ---
 
@@ -29,7 +29,7 @@ Every model is tested under the same six conditions (3 prompting strategies × w
 | Claude Sonnet 5.5 | closed, Anthropic Message Batches API, medium effort (non-deterministic) | notebooks in `claude_sonnet/`; all six conditions done (5-shot, zero-shot, zero-shot + density definition, each A and B) |
 | Gemma 4 12B | open weights, bf16 inference with vLLM on a RunPod A100; greedy direct-answer evaluation on all 1,600 images (comparable with the other models; rows in the table below) plus chain-of-thought (2,048-token reasoning budget, sampled decoding, reasoning text saved in the CSV) on a fixed random subset of 400 images, reported separately | notebooks, results and findings in `gemma4/` and `gemma4_runpod/`; all six conditions done in both modes |
 | Gemini 3.8 Flash | closed, via OpenRouter (ordinary calls; no batch discount), medium reasoning effort (non-deterministic) | notebooks in `gemini/` (direct and chain-of-thought versions of every notebook, tested offline); not yet run |
-| Fine-tuned Gemma 3 4B (LoRA) and a ConvNeXt control | density classification only (image in, Low / Medium / High out; no counts, no YOLO); trained on 454 or 1,817 images from the official train set, scored once on the 1,600 test images | done for Gemma 3 4B: 81.5% test accuracy with 25% of the training data (sd 2.0, three seeds) and 82.5% with all of it (sd 1.5, three seeds), ConvNeXt-tiny 81.9%, best prompted model 78.9% ([`finetune/comparison/Test_Results.md`](finetune/comparison/Test_Results.md)); Gemma 4 12B planned |
+| Fine-tuned Gemma 3 4B and Gemma 4 12B (LoRA) and a ConvNeXt control | density classification only (image in, Low / Medium / High out; no counts, no YOLO); trained on 454 or 1,817 images from the official train set, scored once on the 1,600 test images | done. Test accuracy with 25% / all of the training data (three seeds each): Gemma 4 12B 83.2% / 83.8%, Gemma 3 4B 81.5% / 82.5%; ConvNeXt-tiny (all data) 81.9%, best prompted model 78.9% ([`finetune/comparison/Test_Results.md`](finetune/comparison/Test_Results.md)) |
 
 The exact prompt text of each condition is in [`prompts/`](prompts/). Full protocol: [docs/experiment_design.md](docs/experiment_design.md).
 
@@ -99,6 +99,9 @@ Image in, one word out (Low / Medium / High); no counts, no YOLO, no reasoning. 
 
 | Model | Training images | Runs | Test accuracy % (sd) | Macro-F1 % | Recall Low / Medium / High % |
 |---|---|---|---|---|---|
+| Gemma 4 12B, not fine-tuned (same prompt) | 0 | 1 | 74.75 | 54.3 | 33 / 20 / 100 |
+| **Gemma 4 12B + LoRA** | 454 (25%) | 3 seeds | 83.19 (0.47) | 74.9 | 58 / 68 / 93 |
+| **Gemma 4 12B + LoRA** | 1,817 (all) | 3 seeds | **83.81** (0.39) | 76.4 | 63 / 70 / 92 |
 | Gemma 3 4B, not fine-tuned (same prompt) | 0 | 1 | 71.12 | 46.1 | 3 / 55 / 90 |
 | **Gemma 3 4B + LoRA** | 454 (25%) | 3 seeds | 81.46 (1.99) | 72.8 | 55 / 67 / 91 |
 | **Gemma 3 4B + LoRA** | 1,817 (all) | 3 seeds | **82.48** (1.51) | 74.8 | 62 / 70 / 91 |
@@ -106,9 +109,10 @@ Image in, one word out (Low / Medium / High); no counts, no YOLO, no reasoning. 
 | ConvNeXt-tiny (control) | 454 (25%) | 3 seeds | 77.23 (1.28) | 65.3 | 41 / 62 / 90 |
 | *Best prompted model (GPT-6.1 Terra, zero-shot + density definition)* | - | 1 | *78.88* | *61.7* | *27 / 54 / 97* |
 
+- **Gemma 4 12B fine-tuned gives the highest accuracy here** (83.8% with all data, 4.9 points above the best image-only prompted result; every tuned run beats the strongest prompted results, McNemar p < 1e-4). Its lead over fine-tuned Gemma 3 4B (1.3 to 1.7 points) is **not** significant with three seeds each; see the [findings](finetune/comparison/Gemma4_12B_FineTune_Findings.md).
 - **Fine-tuning a 4B model beats the best prompted frontier model by about 2.6 to 3.6 points** (81.5 to 82.5 vs 78.9), and lifts Gemma 3 4B itself by 10 points over the untuned model. The gap is modest: four of the six Gemma runs are significantly better than the three best prompted results (exact McNemar), the other two are not.
-- **A plain image classifier does as well.** ConvNeXt-tiny ties fine-tuned Gemma at full data (Welch p = 0.6), so the language model adds no measurable accuracy here; with only 454 training images Gemma is clearly better (81.5 vs 77.2). The two models are reported separately and not mixed.
-- **More data helps Gemma little** (81.5 with 25% of the images, 82.5 with all of them, p = 0.5). Low-density recall stays the weakest point (55 to 62%, below Gemma 4 5-shot at 69%).
+- **A plain image classifier does nearly as well.** ConvNeXt-tiny ties fine-tuned Gemma 3 at full data (Welch p = 0.6); fine-tuned Gemma 4 is ahead of it by a modest 1.9 points (p = 0.002). With only 454 training images both Gemma models are clearly better (81.5 and 83.2 vs 77.2). The models are reported separately and not mixed.
+- **More data helps either Gemma little** (Gemma 3: 81.5 to 82.5, p = 0.5; Gemma 4: 83.2 to 83.8, p = 0.15). Low-density recall stays the weakest point (55 to 63%, below prompted Gemma 4 5-shot at 69%).
 - Seed variation is up to 2 points (sd), so differences of that size should not be read as real.
 
 ---
@@ -128,7 +132,7 @@ crowd-density-vlm/
 │   ├── Five_Shot/            notebooks, raw + evaluated CSVs, figures, findings (.md)
 │   ├── Zero_Shot/
 │   └── Zero_Shot_Density/
-├── finetune/                 fine-tuning (density classification): shared split + metrics; gemma3_4b/, convnext/ (code + run results), comparison/ (findings, test results)
+├── finetune/                 fine-tuning (density classification): shared split + metrics; gemma3_4b/, gemma4_12b/, convnext/ (code + run results), comparison/ (findings, test results)
 ├── Final_Comparison/         cross-model report (open-source models) + all_conditions_summary.csv/.md
 └── scripts/                  summarize_results.py, extract_prompts.py, gpt_analysis/ (figure + statistics scripts)
 ```
@@ -149,7 +153,7 @@ crowd-density-vlm/
 | Claude Sonnet 5.5 | [A](claude_sonnet/Five_Shot/Sonnet_ExperimentA_Findings.md), [B](claude_sonnet/Five_Shot/Sonnet_ExperimentB_Findings.md), [A vs B](claude_sonnet/Five_Shot/Sonnet_A_vs_B_Comparison.md) | [A](claude_sonnet/Zero_Shot/Sonnet_ZeroShot_A_Findings.md), [B](claude_sonnet/Zero_Shot/Sonnet_ZeroShot_B_Findings.md), [A vs B](claude_sonnet/Zero_Shot/Sonnet_ZeroShot_A_vs_B_Comparison.md) | [A](claude_sonnet/Zero_Shot_Density/Sonnet_DensityDef_ZeroShotA_Findings.md), [B](claude_sonnet/Zero_Shot_Density/Sonnet_DensityDef_ZeroShotB_Findings.md) |
 | Gemma 4 12B | [A and B](gemma4/Five_Shot/Gemma4_FiveShot_Findings.md) | [A and B](gemma4/Zero_Shot/Gemma4_ZeroShot_Findings.md) | [A and B](gemma4/Zero_Shot_Density/Gemma4_DensityDef_ZeroShot_Findings.md) |
 | Gemma 4 12B, chain of thought (400 images) | [all six conditions](gemma4/Chain_of_Thought/Gemma4_ChainOfThought_Findings.md) | | |
-| Fine-tuned Gemma 3 4B and ConvNeXt control | [test results](finetune/comparison/Test_Results.md), [validation findings](finetune/comparison/Gemma3_4B_FineTune_Findings.md) | | |
+| Fine-tuned Gemma 3 4B, Gemma 4 12B and ConvNeXt control | [test results](finetune/comparison/Test_Results.md), [Gemma 3 4B validation findings](finetune/comparison/Gemma3_4B_FineTune_Findings.md), [Gemma 4 12B findings](finetune/comparison/Gemma4_12B_FineTune_Findings.md) | | |
 
 Cross-model reports: [Final_Comparison/Final_CrossModel_AllConditions_Findings.md](Final_Comparison/Final_CrossModel_AllConditions_Findings.md) (Qwen / LLaVA / Gemma, 12 conditions) and [Final_Comparison/DensityDef_CrossModel_Synthesis.md](Final_Comparison/DensityDef_CrossModel_Synthesis.md). **These two reports have not yet been updated to include GPT-6.1 Terra, Claude Haiku 5.5, Claude Sonnet 5.5 and Gemma 4 12B**; the table above already does. A Gemma 4 direct-vs-chain-of-thought table is in [Final_Comparison/gemma4_direct_vs_cot_summary.md](Final_Comparison/gemma4_direct_vs_cot_summary.md).
 
@@ -168,7 +172,7 @@ See [docs/reproducing.md](docs/reproducing.md). In short: obtain JHU-CROWD++ ([d
 3. **Token prices** used for GPT cost figures are third-party-reported and unverified.
 4. `qwen/Zero_Shot_Density/` has no `*_evaluated.csv` for Experiment A (`summarize_results.py` recomputes it from the raw CSV).
 5. Some notebooks (Qwen and Gemma 5-shot / zero-shot, LLaVA 5-shot B) are not in this repository yet; they live in the author's original `notebooks/` folder.
-6. **Fine-tuned and prompted results are not the same kind of comparison.** The fine-tuned models only predict the density class (no count) and are trained on 454 to 1,817 labelled images; the prompted models answer count and density with five examples or none. Both were scored on the same 1,600 test images, but the prompted results are single runs of non-deterministic models, and the fine-tuned results use 3 to 5 seeds. The trained adapters and weights are on the lab PC and are not in the repository.
+6. **Fine-tuned and prompted results are not the same kind of comparison.** The fine-tuned models only predict the density class (no count) and are trained on 454 to 1,817 labelled images; the prompted models answer count and density with five examples or none. Both were scored on the same 1,600 test images, but the prompted results are single runs of non-deterministic models, and the fine-tuned results use 3 to 5 seeds. The trained adapters and weights are not in the repository (Gemma 3 4B and ConvNeXt: on the lab PC; Gemma 4 12B: on the author's PC).
 
 ---
 

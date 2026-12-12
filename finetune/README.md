@@ -2,7 +2,7 @@
 
 **Task.** One image in, one density label out: Low (0), Medium (1) or High (2). No counting, no YOLO count, no reasoning text. Only `crowd_density` is a training target; `total_count`, `scene_type` and the `confusion` column of `train.csv` are never used for training.
 
-**Models.** Gemma 3 4B (lab PC, RTX 3090) and Gemma 4 12B (RunPod A100, planned), plus a vision-only ConvNeXt control. Phase 1 (this folder's split, metrics and baselines) is done; Phase 2 runs used holdout and official val; the fine-tuned models were then each scored once on the test set (15 runs, [`comparison/Test_Results.md`](comparison/Test_Results.md)). Validation results: [`comparison/Gemma3_4B_FineTune_Findings.md`](comparison/Gemma3_4B_FineTune_Findings.md) (per-run files in `gemma3_4b/run_results/` and `convnext/run_results/`, reproduced by `comparison/compare_runs.py`).
+**Models.** Gemma 3 4B (lab PC, RTX 3090) and Gemma 4 12B (RunPod A40), plus a vision-only ConvNeXt control. All three phases are done: Phase 1 (this folder's split, metrics and baselines); Phase 2, Gemma 3 4B and ConvNeXt, tuned on holdout and official val and then each scored once on the test set (15 runs, [`comparison/Test_Results.md`](comparison/Test_Results.md), validation results in [`comparison/Gemma3_4B_FineTune_Findings.md`](comparison/Gemma3_4B_FineTune_Findings.md)); Phase 3, Gemma 4 12B with the same protocol (7 test scorings: untuned, 25% and all data with three seeds each, [`comparison/Gemma4_12B_FineTune_Findings.md`](comparison/Gemma4_12B_FineTune_Findings.md)).
 
 ## Data roles (`splits/manifest.csv`, seed 42)
 
@@ -24,7 +24,8 @@ finetune/
   splits/                  the fixed split (manifest.csv), audit report, prompted baselines
   gemma3_4b/               Gemma 3 4B LoRA: 05_train_gemma3_lora.py, README, run_results/ (13 run folders)
   convnext/                vision-only control: 04_train_convnext.py, README, run_results/ (18 run folders)
-  comparison/              both models side by side: validation findings, test results, compare_runs.py, test_analysis.py
+  gemma4_12b/              Gemma 4 12B LoRA: 06_train_gemma4_lora.py, README, RUNPOD.md, run_results/ (13 run folders + logs)
+  comparison/              models side by side: findings, test results, compare_runs.py, test_analysis.py, test_analysis_gemma4.py
   lab_pc.sh  LAB_PC.md  lab_pc_package/    helper and instructions for the Linux lab PC
 ```
 
@@ -42,6 +43,8 @@ finetune/
 | `convnext/04_train_convnext.py` | the ConvNeXt control (same options; `--weights` scores saved weights) |
 | `comparison/compare_runs.py` | read-only comparison of all runs on holdout and official val (seed spread, McNemar, ensemble, confusion, accuracy by count) |
 | `comparison/test_analysis.py` | read-only analysis of the `*_test` run folders: test metrics per run and per group, McNemar against the prompted models, confusion matrices; writes `comparison/test_results_per_run.csv` |
+| `gemma4_12b/06_train_gemma4_lora.py` | the same for Gemma 4 12B (`--epochs 0` scores the untuned model) |
+| `comparison/test_analysis_gemma4.py` | read-only test analysis of Gemma 4 against Gemma 3, ConvNeXt and the prompted models; writes `comparison/test_results_per_run_gemma4.csv` |
 | `lab_pc.sh`, `LAB_PC.md` | run the scripts on the lab PC (they use the layout above) |
 
 Run from the repository root, for example `python -I finetune/comparison/test_analysis.py`.
@@ -73,8 +76,9 @@ Run from the repository root, for example `python -I finetune/comparison/test_an
 
 Two of the three Gemma 3 4B prompts are at or below the always-High line, so for that model the interesting question is how far fine-tuning moves it off the floor. For Gemma 4 the best prompted result is 78.56% accuracy, and the weak spot is Low and Medium recall (41% and 44%).
 
-## Open points for Phase 2
+## Settled points and what is left
 
-- Image resolution / token budget per image (images range from 169 to 10,088 px wide).
-- Whether the training libraries support Gemma 4 images (to be checked before any paid GPU time).
-- Whether to also report the ConvNeXt control on the same manifest (planned).
+- Image size: 896 x 896 for Gemma 3 4B and 768 x 768 for Gemma 4 12B (each model's own input format).
+- Gemma 4 image training works with transformers 5.26.0 and peft 0.22.0.
+- The ConvNeXt control is reported on the same split.
+- Not done: the planned ablations of LoRA rank and the 50% training subset.
