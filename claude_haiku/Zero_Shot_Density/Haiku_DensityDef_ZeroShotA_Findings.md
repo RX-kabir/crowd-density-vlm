@@ -34,7 +34,7 @@ The new prompt raises density accuracy by 4.8 points and F1 by 7.5 points, and a
 
 Claude shows the largest gain of any model in the project (+4.8 points; GPT +3.7, Qwen +1.3) but still ends 2.5 points below GPT. Caveat: Claude differs from the open models in scale, architecture, serving and in running with adaptive thinking, and — unlike the open-source runs — it is not deterministic.
 
-**Against YOLO** (MAE 241.87, RMSE 737.65, MAPE 50.64%): the new prompt beats YOLO on MAPE (49.19%) but is still worse on MAE and RMSE.
+**Against YOLO** (MAE 223.84, RMSE 710.56, MAPE 48.98%): the new prompt is worse than YOLO on all three, on MAPE only barely (49.19%).
 
 ---
 
@@ -120,7 +120,7 @@ By ground-truth count:
 
 Across all images 756 are over-counted, 779 under-counted and 65 exact. Removing the 5 worst predictions lowers MAE from 278.39 to 191.31.
 
-**The tail.** Nine predictions (0.6%) exceed 10,000 (old prompt: 15) and account for **39.3%** of the total absolute error; excluding them (post hoc, defined by the model's own outputs, so only descriptive) leaves MAE 169.87 and RMSE 580.11, below YOLO's 241.87 / 737.65 and comparable to GPT's.
+**The tail.** Nine predictions (0.6%) exceed 10,000 (old prompt: 15) and account for **39.3%** of the total absolute error; excluding them (post hoc, defined by the model's own outputs, so only descriptive) leaves MAE 169.87 and RMSE 580.11, below YOLO's 223.84 / 710.56 and comparable to GPT's.
 
 ---
 

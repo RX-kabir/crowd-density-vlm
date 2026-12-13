@@ -1,0 +1,44 @@
+{
+ "zeroshot": {
+  "check_match": 19,
+  "check_total": 20,
+  "changed_done": 133,
+  "errors": 0,
+  "unparsed": 0
+ },
+ "zeroshot_cot": {
+  "check_match": 2,
+  "check_total": 20,
+  "changed_done": 32,
+  "errors": 0,
+  "unparsed": 0
+ },
+ "densitydef": {
+  "check_match": 18,
+  "check_total": 20,
+  "changed_done": 133,
+  "errors": 0,
+  "unparsed": 0
+ },
+ "densitydef_cot": {
+  "check_match": 0,
+  "check_total": 20,
+  "changed_done": 32,
+  "errors": 0,
+  "unparsed": 0
+ },
+ "5shot": {
+  "check_match": 19,
+  "check_total": 20,
+  "changed_done": 133,
+  "errors": 0,
+  "unparsed": 0
+ },
+ "5shot_cot": {
+  "check_match": 0,
+  "check_total": 20,
+  "changed_done": 32,
+  "errors": 0,
+  "unparsed": 0
+ }
+}

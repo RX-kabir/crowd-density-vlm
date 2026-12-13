@@ -4,7 +4,9 @@
 
 Result files: `gemma4_experiment_A[_evaluated].csv`, `gemma4_experiment_B[_evaluated].csv` (this folder). Figures: `gemma4AB_fig1..4_*.png`.
 
-Baselines: always-"High" = 66.44% density accuracy; YOLO (count only) MAE 241.87, RMSE 737.65, MAPE 50.64%.
+Baselines: always-"High" = 66.44% density accuracy; YOLO (count only) MAE 223.84, RMSE 710.56, MAPE 48.98%.
+
+> **Updated 13 December 2026 (YOLO limit fixed).** The first YOLO run was cut at 300 boxes per image. The counts are now uncapped (YOLO alone: MAE 223.84, RMSE 710.56, MAPE 48.98%), the Experiment B answers for the 133 images whose count changed were re-run and merged, and the Experiment B numbers below are the new ones.
 
 ---
 
@@ -12,27 +14,27 @@ Baselines: always-"High" = 66.44% density accuracy; YOLO (count only) MAE 241.87
 
 | Metric | A (no YOLO count) | B (with YOLO count) |
 |---|---|---|
-| MAE | **166.92** | 240.44 |
-| RMSE | **612.04** | 1209.14 |
-| MAPE | 67.40% | 60.93% |
-| Median absolute error | 35.0 | 32.0 |
-| Mean signed error (pred − true) | −36.8 | −132.8 |
+| MAE | **166.92** | 229.29 |
+| RMSE | **612.04** | 1202.91 |
+| MAPE | 67.40% | 59.68% |
+| Median absolute error | 35.0 | 31.0 |
+| Mean signed error (pred − true) | −36.8 | −121.8 |
 | Density accuracy (95% bootstrap CI) | **76.50%** (74.3–78.5) | 73.69% (71.6–75.8) |
 | Density precision / recall (weighted) | 79.88% / 76.50% | 79.22% / 73.69% |
 | Density F1 (weighted) | **77.74%** | 75.42% |
 | Recall Low / Medium / High | 68.9 / 62.5 / 82.2 | 61.3 / 68.3 / 77.9 |
-| Pearson r / Spearman ρ | 0.654 / 0.910 | 0.357 / 0.847 |
+| Pearson r / Spearman ρ | 0.654 / 0.910 | 0.364 / 0.849 |
 | Valid predictions | 1600 / 1600 | 1600 / 1600 |
 
 Both beat the always-"High" baseline by a wide margin (one-sided binomial p < 1e-10). **The YOLO count does not help Gemma 4 in the 5-shot setting; it hurts** (Section 4).
 
-**Against YOLO:** A beats YOLO on MAE (166.92 vs 241.87) and RMSE (612.04 vs 737.65) but not MAPE (67.40% vs 50.64%). B is level with YOLO on MAE (240.44) and worse on RMSE and MAPE.
+**Against YOLO:** A beats YOLO on MAE (166.92 vs 223.84) and RMSE (612.04 vs 710.56) but not MAPE (67.40% vs 48.98%). B is slightly worse than YOLO on MAE (229.29 vs 223.84) and worse on RMSE and MAPE.
 
 **Against the other models (5-shot, Experiment A, density accuracy / MAE):** Claude Sonnet 77.94% / 149.97, GPT 77.81% / 140.21, **Gemma 4 76.50% / 166.92**, Claude Haiku 74.69% / 341.74, Gemma 3 (4B) 69.00% / 264.87, Qwen 67.50% / 404.15. Gemma 4 12B, a 12B open-weight model run locally, lands within 1.5 accuracy points of the two best closed models.
 
 ## 2. Response Reliability: Perfect
 
-All 3,200 responses (both experiments) finished normally, 100% parsed, 0 errors; the longest answer is 14 tokens (mean 11.7). Mean prompt length 1,962 tokens (A) / 1,987 (B): six images × 280 tokens plus text.
+All 3,200 responses (both experiments) finished normally, 100% parsed, 0 errors; the longest answer is 14 tokens (mean 11.7). Mean prompt length 1,962 tokens (A) / 1,987 (B): six images × 280 tokens plus text. The re-run Experiment B answers all parsed; their token counts and stop status were not recorded.
 
 ## 3. Density Classification
 
@@ -50,22 +52,22 @@ Predicted shares A: Low 13.0%, Medium 27.3%, High 59.7% (truth 13.9 / 19.7 / 66.
 
 | | A | B | Test |
 |---|---|---|---|
-| Density accuracy | 76.50% | 73.69% | McNemar: 120 images right only in A, 75 only in B, p = 0.0016 |
-| MAE | 166.92 | 240.44 | Wilcoxon on |error| p < 1e-4 |
-| Mean error on High-class images | −41.7 | −187.4 | |
-| Median predicted / true on crowds > 1,000 (112 images) | 0.70 | 0.23 | |
+| Density accuracy | 76.50% | 73.69% | McNemar: 121 images right only in A, 76 only in B, p = 0.0017 |
+| MAE | 166.92 | 229.29 | Wilcoxon on |error| p = 0.003 |
+| Mean error on High-class images | −41.7 | −171.4 | |
+| Median predicted / true on crowds > 1,000 (112 images) | 0.70 | 0.29 | |
 
-On the 112 crowds of more than 1,000 people, the median Gemma 4 B prediction is **312 against a median true count of 1,558**, almost exactly the median YOLO count (296.5). **YOLO's predictions are capped at 300 (135 of 1,600 images are exactly 300)**, and in the 5-shot prompt Gemma 4 copies that capped number instead of its own estimate. In zero-shot B (`../Zero_Shot/`) the same crowds get a median of 1,248, so the anchoring is specific to the 5-shot prompt. This agrees with the open roadmap question about YOLO's `max_det` cap; I have not re-run YOLO to confirm that the cap is the cause.
+On the 112 crowds of more than 1,000 people, the median Gemma 4 B prediction is **540 against a median true count of 1,558**, and 68% of those answers are within 10% of the YOLO count. The median YOLO count on these images is 296.5: even without the 300 limit the detector misses most of a very dense crowd, and in the 5-shot prompt Gemma 4 follows its number instead of its own estimate. In zero-shot B (`../Zero_Shot/`) the same crowds get a median of 1,142, so the anchoring is specific to the 5-shot prompt. With the earlier capped counts the median B answer here was 312 (ratio 0.23); fixing the limit moved it up but did not remove the anchoring.
 
 ## 5. Counting Error by Density Class (mean absolute error)
 
 | Class | n | A | B | YOLO |
 |---|---|---|---|---|
 | Low | 222 | 21.0 | 28.2 | 34.5 |
-| Medium | 315 | 61.8 | 87.5 | 83.2 |
-| High | 1063 | 228.6 | 330.1 | 332.2 |
+| Medium | 315 | 61.8 | 85.5 | 81.3 |
+| High | 1063 | 228.6 | 313.9 | 305.6 |
 
-Most of the error is in High crowds, as for every model. Both experiments undercount on average (mean signed error −37 and −133).
+Most of the error is in High crowds, as for every model. Both experiments undercount on average (mean signed error −37 and −122).
 
 ## 6. Figures
 

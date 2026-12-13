@@ -28,7 +28,7 @@
 
 **Correlation with ground truth:** Pearson r = **0.797**, Spearman ρ = **0.932**.
 
-**Against the YOLO baseline** (MAE 241.87, RMSE 737.65, MAPE 50.64% on the same 1600 images): Sonnet beats it on **MAE (−38%) and RMSE (−37%)** but not on MAPE (62.15%), which a single image inflates (Section 6).
+**Against the YOLO baseline** (MAE 223.84, RMSE 710.56, MAPE 48.98% on the same 1600 images): Sonnet beats it on **MAE (−33%) and RMSE (−34%)** but not on MAPE (62.15%), which a single image inflates (Section 6).
 
 **Against the other models' 5-shot Experiment A runs:**
 
@@ -126,7 +126,7 @@ By ground-truth count:
 | 501–1,000 | 126 | 365.5 | +139.8 |
 | 1,001+ | 112 | 982.9 | **−212.8** |
 
-The systematic, size-growing over-count of Haiku (+1,359 above 1,000 people) is gone: the bias is moderate up to 1,000 people and turns negative above it. Over-counts and under-counts are balanced (834 vs 703, 63 exact), the mean signed error is **+19.6** per image (Haiku: +213.7; GPT: +51.8), the median absolute error is 28.0 (Haiku: 47.0) and 21.9% of predictions are within ±10% of the truth (GPT: 27.2%). The sparsest band looks worse than Haiku's (MAE 28.2 against 7.9 for 0–10 people), but this is a **single image**: image 2269 (true count 5) is answered **1,500**, contributing about 26 of the band's 28.2 (the median absolute error in the band is 1.0, and 1.25 without the three worst). The same image alone adds 18.7 points to MAPE: without it MAPE would be 43.4%, below YOLO's 50.64% and GPT's 50.17%. The reported MAPE (62.15%) is therefore a statement about one placeholder-style outlier on a near-empty scene, not about small scenes in general.
+The systematic, size-growing over-count of Haiku (+1,359 above 1,000 people) is gone: the bias is moderate up to 1,000 people and turns negative above it. Over-counts and under-counts are balanced (834 vs 703, 63 exact), the mean signed error is **+19.6** per image (Haiku: +213.7; GPT: +51.8), the median absolute error is 28.0 (Haiku: 47.0) and 21.9% of predictions are within ±10% of the truth (GPT: 27.2%). The sparsest band looks worse than Haiku's (MAE 28.2 against 7.9 for 0–10 people), but this is a **single image**: image 2269 (true count 5) is answered **1,500**, contributing about 26 of the band's 28.2 (the median absolute error in the band is 1.0, and 1.25 without the three worst). The same image alone adds 18.7 points to MAPE: without it MAPE would be 43.4%, below YOLO's 48.98% and GPT's 50.17%. The reported MAPE (62.15%) is therefore a statement about one placeholder-style outlier on a near-empty scene, not about small scenes in general.
 
 The tail is light: **the 10 worst predictions account for 17.6% of the total absolute error** (Haiku: 33%), and removing the 5 worst lowers MAE only from 149.97 to 133.78.
 

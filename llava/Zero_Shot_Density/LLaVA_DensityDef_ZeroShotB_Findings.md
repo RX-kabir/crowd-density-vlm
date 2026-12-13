@@ -2,15 +2,17 @@
 
 **Status:** Complete on the full 1600-image test set.
 
+> **Updated 13 December 2026 (YOLO limit fixed).** The first YOLO run was cut at 300 boxes per image. The counts are now uncapped (YOLO alone: MAE 223.84, RMSE 710.56, MAPE 48.98%), the Experiment B answers for the 133 images whose count changed were re-run and merged, and the Experiment B numbers below are the new ones.
+
 ---
 
 ## 1. Headline Results
 
 | Metric | Old Prompt | New Prompt (with definition) |
 |---|---|---|
-| MAE | 233.42 | 235.07 |
+| MAE | 215.82 | 217.02 |
 | Format-valid rate | 99.9% (1599/1600) | 99.9% (1598/1600) |
-| Density Accuracy | 14.56% | 14.20% |
+| Density Accuracy | 14.56% | 14.21% |
 
 ---
 
@@ -34,7 +36,7 @@ Image-level tracking: 0 images flipped wrong→correct, 6 flipped correct→wron
 
 ## 4. Counting: No Significant Change
 
-MAE is essentially flat (233.42 → 235.07), and a paired significance test confirms this: **Wilcoxon p = 0.808**. Consistent with expectations — this prompt change targets density, not counting.
+MAE is essentially flat (215.82 → 217.02), and a paired significance test confirms this: **Wilcoxon p = 0.808**. Consistent with expectations — this prompt change targets density, not counting.
 
 ---
 

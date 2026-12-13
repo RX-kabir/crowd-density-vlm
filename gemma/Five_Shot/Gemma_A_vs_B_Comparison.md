@@ -2,6 +2,8 @@
 
 **Status:** Both experiments complete on the full 1600-image JHU-CROWD++ test set. Experiment B uses the identical prompt as Experiment A, with one addition — a two-line statement giving the YOLO-predicted count for the test image.
 
+> **Updated 13 December 2026 (YOLO limit fixed).** The first YOLO run was cut at 300 boxes per image. The counts are now uncapped (YOLO alone: MAE 223.84, RMSE 710.56, MAPE 48.98%), the Experiment B answers for the 133 images whose count changed were re-run and merged, and the Experiment B numbers below are the new ones.
+
 ---
 
 ## 1. Headline Results
@@ -10,19 +12,19 @@
 
 | Metric | Experiment A (no YOLO) | Experiment B (with YOLO) |
 |---|---|---|
-| MAE | 264.87 | **240.83** |
-| RMSE | 950.48 | **881.38** |
-| MAPE | 104.21% | **89.76%** |
+| MAE | 264.87 | **228.92** |
+| RMSE | 950.48 | **868.59** |
+| MAPE | 104.21% | **88.51%** |
 | Valid predictions | 1600 / 1600 | 1600 / 1600 |
 
 **Density classification**
 
 | Metric | Experiment A | Experiment B |
 |---|---|---|
-| Accuracy | **69.00%** | 66.44% |
-| Precision | **76.27%** | 71.79% |
-| Recall | **69.00%** | 66.44% |
-| F1-score | **67.15%** | 62.25% |
+| Accuracy | **69.00%** | 66.56% |
+| Precision | **76.27%** | 71.85% |
+| Recall | **69.00%** | 66.56% |
+| F1-score | **67.15%** | 62.34% |
 
 ---
 
@@ -31,18 +33,18 @@
 | Density | Exp. A — MAE / Bias | Exp. B — MAE / Bias |
 |---|---|---|
 | Low (0) | 29.0 / −2.3 | 35.5 / −1.4 |
-| Medium (1) | 69.8 / −18.4 | 73.2 / −41.4 |
-| High (2) | 371.9 / −79.4 | **333.4 / −233.9** |
+| Medium (1) | 69.8 / −18.4 | 71.0 / −39.3 |
+| High (2) | 371.9 / −79.4 | **316.1 / −217.7** |
 
 *(bias = mean signed error, predicted − ground truth; negative = undercounts.)*
 
-The improvement from A to B is not uniform — it is concentrated almost entirely in the High-density stratum, where MAE drops from 371.9 to 333.4. Low and Medium-density accuracy both get slightly *worse* with the YOLO count added (Low: 29.0 → 35.5; Medium: 69.8 → 73.2).
+The improvement from A to B is not uniform — it is concentrated almost entirely in the High-density stratum, where MAE drops from 371.9 to 316.1. Low and Medium-density accuracy both get slightly *worse* with the YOLO count added (Low: 29.0 → 35.5; Medium: 69.8 → 71.0).
 
 ---
 
 ## 3. Statistical Significance
 
-Paired comparison of absolute error on all 1600 images: Wilcoxon signed-rank W = 445,928.5, **p = 0.0096**; paired t-test t = 2.35, **p = 0.0187**. The improvement from A to B is statistically significant, but the effect is far more marginal than similar comparisons elsewhere in this project — a difference of degree, not the dramatic, highly significant shifts seen with substantially different prompt conditions in other models tested.
+Paired comparison of absolute error on all 1600 images: Wilcoxon signed-rank W = 415,426, **p = 1.7×10⁻⁶**; paired t-test t = 3.54, **p = 4.2×10⁻⁴**. The improvement from A to B is statistically significant, but the effect is far weaker than similar comparisons elsewhere in this project — a difference of degree, not the dramatic, highly significant shifts seen with substantially different prompt conditions in other models tested.
 
 ---
 
@@ -50,11 +52,11 @@ Paired comparison of absolute error on all 1600 images: Wilcoxon signed-rank W =
 
 | Source | % of predictions |
 |---|---|
-| Echoes the YOLO count exactly | 1.1% |
+| Echoes the YOLO count exactly | 1.8% |
 | Echoes a support-example count exactly | 0.2% |
-| Independent answer (matches neither) | **98.8%** |
+| Independent answer (matches neither) | **98.1%** |
 
-This is the central finding of this comparison. Unlike a pattern of heavy reliance on an external anchor, Gemma's Experiment B predictions are overwhelmingly its own independent answers — only 17 of 1600 images received an exact copy of the YOLO number, and only 3 exactly matched a support example. The YOLO count appears to function as genuine auxiliary *information* that shifts Gemma's own estimate, rather than a value it defers to wholesale.
+This is the central finding of this comparison. Unlike a pattern of heavy reliance on an external anchor, Gemma's Experiment B predictions are overwhelmingly its own independent answers — only 28 of 1600 images received an exact copy of the YOLO number, and only 3 exactly matched a support example. The YOLO count appears to function as genuine auxiliary *information* that shifts Gemma's own estimate, rather than a value it defers to wholesale.
 
 This directly explains the pattern in Section 2: the benefit shows up specifically where auxiliary detection information is most likely to be genuinely useful (severely occluded, very dense scenes), while Gemma's own independent judgment — already reasonably good in Experiment A — is mildly disrupted rather than helped on sparser scenes where it didn't need the assistance.
 

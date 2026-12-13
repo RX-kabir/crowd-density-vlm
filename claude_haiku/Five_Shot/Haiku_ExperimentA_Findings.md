@@ -26,7 +26,7 @@
 | Recall | 74.69% |
 | F1-score | 73.41% |
 
-**Against the YOLO baseline** (MAE 241.87, RMSE 737.65, MAPE 50.64% on the same 1600 images): Claude is **worse on all three counting metrics** — in particular its RMSE is 2.7 times the baseline's. (GPT's 5-shot A beat the baseline on all three.)
+**Against the YOLO baseline** (MAE 223.84, RMSE 710.56, MAPE 48.98% on the same 1600 images): Claude is **worse on all three counting metrics** — in particular its RMSE is 2.8 times the baseline's. (GPT's 5-shot A beat the baseline on MAE and RMSE.)
 
 **Against the other models' 5-shot Experiment A runs:**
 

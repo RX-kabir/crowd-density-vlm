@@ -13,6 +13,8 @@ claude_sonnet/
 
 **Status:** notebooks generated from the same generator as the Haiku ones and tested offline with a mock of the Anthropic API, then run for real. **All six conditions are done**: 5-shot A/B (`Five_Shot/`), zero-shot A/B (`Zero_Shot/`) and zero-shot + density definition A/B (`Zero_Shot_Density/`), each with findings, figures and CSVs.
 
+**Re-run after the YOLO limit fix (13 December 2026):** the first Experiment B runs saw YOLO counts cut at 300. The 133 images whose count changed were asked again with [`../scripts/yolo_cap_rerun/YOLO_cap_rerun_Claude.ipynb`](../scripts/yolo_cap_rerun/YOLO_cap_rerun_Claude.ipynb) and merged into the `*_experiment_B*.csv` files.
+
 ## How to run (Colab, CPU runtime)
 1. Put `Phase5_Input.zip` in `MyDrive/CrowdDensityResearch/` and add the Colab **Secret** `ANTHROPIC_API_KEY`.
 2. Run the **pilot** notebook of a condition (25 images, synchronous). It prints a GO / NO-GO verdict and the projected cost of the full run.

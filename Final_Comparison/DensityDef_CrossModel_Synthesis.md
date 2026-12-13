@@ -2,6 +2,8 @@
 
 **Scope:** All three models (Qwen2.5-VL-3B, LLaVA-Interleave-0.5B, Gemma 3 4B), both zero-shot experiments (A and B), testing whether adding an explicit visual definition of Low/Medium/High density — in place of bare, undefined labels — changes model behavior. Requested by supervisor following review of the proposed prompt change; the full 1600-image test set was used for every comparison after an initial 25-image sample check proved unreliable (see Qwen Experiment A findings for that methodological note).
 
+> **Updated 13 December 2026 (YOLO limit fixed).** The first YOLO run was cut at 300 boxes per image. The counts are now uncapped (YOLO alone: MAE 223.84, RMSE 710.56, MAPE 48.98%), the Experiment B answers for the 133 images whose count changed were re-run and merged, and the Experiment B numbers below are the new ones.
+
 ---
 
 ## 1. Headline Result: The Same Prompt Change Produces Three Different Outcomes
@@ -9,8 +11,8 @@
 | Model | Experiment A | Experiment B |
 |---|---|---|
 | Qwen | 66.75% → **68.00%** (p=0.0008, significant improvement) | 65.81% → 66.69% (p=0.098, not significant) |
-| LLaVA | 12.71% → 14.52%* (reliability collapsed 38.6%→22.6%, not comparable) | 14.56% → 14.20% (p=0.031, small significant decline) |
-| Gemma | 64.69% → **42.50%** (p=1.1×10⁻⁵⁶, severe decline) | 64.69% → **37.44%** (p=7.4×10⁻⁷⁶, severe decline) |
+| LLaVA | 12.71% → 14.52%* (reliability collapsed 38.6%→22.6%, not comparable) | 14.56% → 14.21% (p=0.031, small significant decline) |
+| Gemma | 64.69% → **42.50%** (p=1.1×10⁻⁵⁶, severe decline) | 64.62% → **37.31%** (p=4.3×10⁻⁷⁶, severe decline) |
 
 *\*LLaVA's Experiment A accuracy figures are not meaningfully comparable — see Section 3.*
 
@@ -20,7 +22,7 @@ No single narrative — "definitions help," "definitions don't matter," or "defi
 
 ## 2. Qwen: A Small, Genuine Improvement
 
-Adding the definition produced a statistically significant, if modest, improvement in Experiment A (driven by roughly tripled recall on Low and Medium density images), with a similar but non-significant trend in Experiment B. The most likely explanation: Qwen had no strong prior density judgment to override, so the definition filled a genuine informational gap. Counting was unaffected in both conditions, as expected. A secondary finding: the YOLO-substitution rate increased under the longer prompt (46.2%→57.9% in B), suggesting some interaction between prompt length and reliance on auxiliary information — worth noting but not a primary result.
+Adding the definition produced a statistically significant, if modest, improvement in Experiment A (driven by roughly tripled recall on Low and Medium density images), with a similar but non-significant trend in Experiment B. The most likely explanation: Qwen had no strong prior density judgment to override, so the definition filled a genuine informational gap. Counting was unaffected in both conditions, as expected. A secondary finding: the YOLO-substitution rate increased under the longer prompt (47.1%→57.7% in B), suggesting some interaction between prompt length and reliance on auxiliary information — worth noting but not a primary result.
 
 ---
 
@@ -32,7 +34,7 @@ The definition's dominant effect on LLaVA was on response *format reliability*, 
 
 ## 4. Gemma: Overriding an Already-Good Judgment
 
-Gemma showed the most severe and most statistically extreme effect of any model — a 22-point accuracy collapse in Experiment A (64.69%→42.50%, p=1.1×10⁻⁵⁶) and an even larger 27-point collapse in Experiment B (64.69%→37.44%, p=7.4×10⁻⁷⁶). The mechanism is clear and consistent across both experiments: predictions shifted heavily toward "Medium" (up to 79.75% of all predictions in B), specifically at the expense of correctly identifying High-density scenes — every image that flipped from correct to incorrect in Experiment A was reclassified as Medium, not Low.
+Gemma showed the most severe and most statistically extreme effect of any model — a 22-point accuracy collapse in Experiment A (64.69%→42.50%, p=1.1×10⁻⁵⁶) and an even larger 27-point collapse in Experiment B (64.62%→37.31%, p=4.3×10⁻⁷⁶). The mechanism is clear and consistent across both experiments: predictions shifted heavily toward "Medium" (up to 79.9% of all predictions in B), specifically at the expense of correctly identifying High-density scenes — every image that flipped from correct to incorrect in Experiment A was reclassified as Medium, not Low.
 
 This is mechanistically different from LLaVA's failure. Gemma's original zero-shot behavior was the only one of the three models showing genuine, functional Medium/High discrimination without any definition at all. The explicit definition did not fill a gap for this model — it overrode an already-reasonable internal judgment with a stricter written rule (particularly the Medium description's "gaps and open space still visible" wording) that doesn't match where Gemma had already learned to draw the boundary.
 

@@ -26,7 +26,7 @@
 | Recall | 77.81% |
 | F1-score | 77.25% |
 
-**Against the YOLO baseline** (MAE 241.87, RMSE 737.65, MAPE 50.64% on the same 1600 images): GPT with five labelled examples and *no* YOLO input beats it on all three counting metrics, although the MAPE margin is small (50.17% vs 50.64%). In the zero-shot version of this experiment GPT beat YOLO on MAE only; the five examples are what bring RMSE and MAPE below the baseline.
+**Against the YOLO baseline** (MAE 223.84, RMSE 710.56, MAPE 48.98% on the same 1600 images): GPT with five labelled examples and *no* YOLO input beats it on MAE and RMSE but not, narrowly, on MAPE (50.17% vs 48.98%). In the zero-shot version of this experiment GPT beat YOLO on MAE only; the five examples are what bring RMSE below the baseline.
 
 **Against the open-source 5-shot Experiment A runs:**
 

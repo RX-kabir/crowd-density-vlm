@@ -115,9 +115,9 @@ Density: 2",end_turn,,,1983,14,219
 140,83,2,"Count: 83
 
 Density: 2",end_turn,,,1868,13,71
-152,4200,2,"Count: 4200
+152,1200,2,"Count: 1200
 
-Density: 2",end_turn,,,1887,14,300
+Density: 2",end_turn,,,1887,14,564
 153,138,2,"Count: 138
 
 Density: 2",end_turn,,,2001,13,132
@@ -133,22 +133,24 @@ Density: 1",end_turn,,,1831,305,13
 160,49,2,"Count: 49
 
 Density: 2",end_turn,,,2056,174,49
-176,412,2,"Count: 412
-Density: 2",end_turn,,,1959,13,300
-178,412,2,"Count: 412
-Density: 2",end_turn,,,1792,13,300
-186,320,2,"Count: 320
+176,388,2,"Count: 388
 
-Density: 2",end_turn,,,1951,13,300
+Density: 2",end_turn,,,1959,13,381
+178,610,2,"Count: 610
+
+Density: 2",end_turn,,,1792,13,320
+186,310,2,"Count: 310
+
+Density: 2",end_turn,,,1951,13,313
 195,74,2,"Count: 74
 
 Density: 2",end_turn,,,1945,13,80
 202,7,0,"Count: 7
 
 Density: 0",end_turn,,,1764,13,3
-211,327,2,"Count: 327
+211,431,2,"Count: 431
 
-Density: 2",end_turn,,,1789,13,300
+Density: 2",end_turn,,,1789,13,431
 212,45000,2,"Count: 45000
 
 Density: 2",end_turn,,,1839,14,1
@@ -212,9 +214,9 @@ Density: 2",end_turn,,,2016,13,15
 258,118,2,"Count: 118
 
 Density: 2",end_turn,,,1919,13,24
-259,312,2,"Count: 312
+259,427,2,"Count: 427
 
-Density: 2",end_turn,,,2058,13,300
+Density: 2",end_turn,,,2058,13,410
 262,61,1,"Count: 61
 
 Density: 1",end_turn,,,1982,13,26
@@ -228,9 +230,9 @@ Density: 1",end_turn,,,1888,13,53
 269,312,2,"Count: 312
 
 Density: 2",end_turn,,,1927,13,176
-273,412,2,"Count: 412
+273,340,2,"Count: 340
 
-Density: 2",end_turn,,,1776,13,300
+Density: 2",end_turn,,,1776,13,348
 275,214,2,"Count: 214
 Density: 2",end_turn,,,1907,13,161
 279,52,2,"Count: 52
@@ -310,9 +312,9 @@ Density: 2",end_turn,,,1790,13,59
 354,13,1,"Count: 13
 
 Density: 1",end_turn,,,1828,381,13
-356,310,2,"Count: 310
+356,562,2,"Count: 562
 
-Density: 2",end_turn,,,1893,13,300
+Density: 2",end_turn,,,1893,13,562
 361,172,2,"Count: 172
 
 Density: 2",end_turn,,,1790,13,166
@@ -322,9 +324,9 @@ Density: 2",end_turn,,,1943,13,212
 372,412,2,"Count: 412
 
 Density: 2",end_turn,,,1962,13,218
-374,4200,2,"Count: 4200
+374,1850,2,"Count: 1850
 
-Density: 2",end_turn,,,2021,14,300
+Density: 2",end_turn,,,2021,14,909
 379,98,1,"Count: 98
 Density: 1",end_turn,,,1964,13,103
 381,81,2,"Count: 81
@@ -351,9 +353,9 @@ Density: 1",end_turn,,,1887,13,83
 402,152,2,"Count: 152
 
 Density: 2",end_turn,,,1755,13,141
-403,412,2,"Count: 412
+403,512,2,"Count: 512
 
-Density: 2",end_turn,,,1941,13,300
+Density: 2",end_turn,,,1941,13,490
 409,555,2,"Count: 555
 
 Density: 2",end_turn,,,1842,13,131
@@ -436,9 +438,9 @@ Density: 1",end_turn,,,2018,13,32
 473,112,2,"Count: 112
 
 Density: 2",end_turn,,,1978,13,91
-479,540,2,"Count: 540
+479,335,2,"Count: 335
 
-Density: 2",end_turn,,,1848,13,300
+Density: 2",end_turn,,,1848,13,329
 483,37,1,"Count: 37
 
 Density: 1",end_turn,,,1933,13,29
@@ -532,8 +534,8 @@ Density: 2",end_turn,,,1812,211,0
 569,97,2,"Count: 97
 
 Density: 2",end_turn,,,1934,13,94
-571,316,2,"Count: 316
-Density: 2",end_turn,,,1874,210,300
+571,362,2,"Count: 362
+Density: 2",end_turn,,,1874,13,350
 574,240,2,"Count: 240
 
 Density: 2",end_turn,,,1944,13,11
@@ -555,18 +557,18 @@ Density: 1",end_turn,,,1965,13,15
 Density: 2",end_turn,,,1944,13,44
 587,123,2,"Count: 123
 Density: 2",end_turn,,,1847,13,123
-588,1420,2,"Count: 1420
+588,1450,2,"Count: 1450
 
-Density: 2",end_turn,,,1974,14,300
+Density: 2",end_turn,,,1974,14,589
 589,175,2,"Count: 175
 
 Density: 2",end_turn,,,1884,13,161
 590,31,1,"Count: 31
 
 Density: 1",end_turn,,,1903,13,27
-591,3000,2,"Count: 3000
+591,4000,2,"Count: 4000
 
-Density: 2",end_turn,,,1701,14,300
+Density: 2",end_turn,,,1701,14,525
 592,180,2,"Count: 180
 
 Density: 2",end_turn,,,1962,13,54
@@ -594,9 +596,9 @@ Density: 2",end_turn,,,1904,13,171
 Density: 2",end_turn,,,1856,13,108
 605,78,1,"Count: 78
 Density: 1",end_turn,,,2028,13,73
-608,1800,2,"Count: 1800
+608,1850,2,"Count: 1850
 
-Density: 2",end_turn,,,1870,14,300
+Density: 2",end_turn,,,1870,14,721
 609,185,2,"Count: 185
 
 Density: 2",end_turn,,,2001,13,79
@@ -648,11 +650,11 @@ Density: 2",end_turn,,,2073,13,52
 657,162,2,"Count: 162
 
 Density: 2",end_turn,,,1844,13,150
-658,412,2,"Count: 412
-Density: 2",end_turn,,,1976,13,300
-660,312,2,"Count: 312
+658,620,2,"Count: 620
 
-Density: 2",end_turn,,,1962,13,300
+Density: 2",end_turn,,,1976,13,450
+660,470,2,"Count: 470
+Density: 2",end_turn,,,1962,13,486
 666,14,1,"Count: 14
 
 Density: 1",end_turn,,,1936,13,2
@@ -680,12 +682,11 @@ Density: 2",end_turn,,,1761,13,138
 Density: 1",end_turn,,,2020,13,33
 689,214,2,"Count: 214
 Density: 2",end_turn,,,1814,13,82
-690,412,2,"Count: 412
+690,528,2,"Count: 528
 
-Density: 2",end_turn,,,1990,13,300
-693,3500,2,"Count: 3500
-
-Density: 2",end_turn,,,1971,14,300
+Density: 2",end_turn,,,1990,13,528
+693,1437,2,"Count: 1437
+Density: 2",end_turn,,,1972,14,1109
 696,23,1,"Count: 23
 
 Density: 1",end_turn,,,1753,255,23
@@ -760,17 +761,17 @@ Density: 2",end_turn,,,1826,13,72
 758,72,2,"Count: 72
 
 Density: 2",end_turn,,,1984,344,15
-759,1200,2,"Count: 1200
+759,480,2,"Count: 480
 
-Density: 2",end_turn,,,2000,14,300
+Density: 2",end_turn,,,2000,13,476
 760,204,2,"Count: 204
 Density: 2",end_turn,,,1906,13,204
 762,14,0,"Count: 14
 
 Density: 0",end_turn,,,1984,360,6
-768,1200,2,"Count: 1200
+768,900,2,"Count: 900
 
-Density: 2",end_turn,,,2039,14,300
+Density: 2",end_turn,,,2039,13,897
 770,13,1,"Count: 13
 
 Density: 1",end_turn,,,1809,13,11
@@ -850,16 +851,17 @@ Density: 2",end_turn,,,2002,13,82
 830,17,1,"Count: 17
 
 Density: 1",end_turn,,,1921,13,9
-832,412,2,"Count: 412
+832,376,2,"Count: 376
 
-Density: 2",end_turn,,,1931,13,300
+Density: 2",end_turn,,,1931,13,382
 833,9,1,"Count: 9
 Density: 1",end_turn,,,1948,13,9
 835,42,1,"Count: 42
 
 Density: 1",end_turn,,,1886,407,22
-837,300,2,"Count: 300
-Density: 2",end_turn,,,1754,13,300
+837,540,2,"Count: 540
+
+Density: 2",end_turn,,,1754,13,582
 839,24,2,"Count: 24
 
 Density: 2",end_turn,,,1942,716,20
@@ -963,9 +965,9 @@ Density: 0",end_turn,,,1812,405,17
 927,64,1,"Count: 64
 
 Density: 1",end_turn,,,1962,13,64
-928,312,2,"Count: 312
+928,326,2,"Count: 326
 
-Density: 2",end_turn,,,1922,13,300
+Density: 2",end_turn,,,1922,13,317
 931,150,2,"Count: 150
 
 Density: 2",end_turn,,,1834,13,80
@@ -991,9 +993,9 @@ Density: 1",end_turn,,,1810,13,16
 949,2000,2,"Count: 2000
 
 Density: 2",end_turn,,,1847,14,176
-952,310,2,"Count: 310
+952,412,2,"Count: 412
 
-Density: 2",end_turn,,,1944,13,300
+Density: 2",end_turn,,,1944,13,426
 957,117,2,"Count: 117
 
 Density: 2",end_turn,,,1783,13,105
@@ -1021,9 +1023,9 @@ Density: 2",end_turn,,,1660,13,37
 990,42,2,"Count: 42
 
 Density: 2",end_turn,,,1902,13,40
-991,1200,2,"Count: 1200
+991,412,2,"Count: 412
 
-Density: 2",end_turn,,,2077,14,300
+Density: 2",end_turn,,,2077,13,343
 992,104,1,"Count: 104
 
 Density: 1",end_turn,,,1941,13,102
@@ -1041,9 +1043,9 @@ Density: 2",end_turn,,,1807,13,125
 1009,22,1,"Count: 22
 
 Density: 1",end_turn,,,1923,13,12
-1013,312,2,"Count: 312
+1013,437,2,"Count: 437
 
-Density: 2",end_turn,,,2008,13,300
+Density: 2",end_turn,,,2008,13,437
 1016,25,0,"Count: 25
 Density: 0",end_turn,,,1830,336,22
 1019,17,1,"Count: 17
@@ -1082,9 +1084,9 @@ Density: 2",end_turn,,,1959,13,174
 Density: 2",end_turn,,,1809,13,96
 1047,47,2,"Count: 47
 Density: 2",end_turn,,,1945,13,49
-1049,540,2,"Count: 540
+1049,1150,2,"Count: 1150
 
-Density: 2",end_turn,,,1940,13,300
+Density: 2",end_turn,,,1941,14,1215
 1051,37,1,"Count: 37
 
 Density: 1",end_turn,,,1839,13,8
@@ -1094,8 +1096,9 @@ Density: 2",end_turn,,,1808,13,284
 1056,143,2,"Count: 143
 
 Density: 2",end_turn,,,1963,13,110
-1058,300,2,"Count: 300
-Density: 2",end_turn,,,2037,13,300
+1058,312,2,"Count: 312
+
+Density: 2",end_turn,,,2037,13,320
 1062,131,2,"Count: 131
 
 Density: 2",end_turn,,,1913,13,125
@@ -1104,18 +1107,18 @@ Density: 2",end_turn,,,1889,13,83
 1066,45,2,"Count: 45
 
 Density: 2",end_turn,,,1925,13,28
-1068,312,2,"Count: 312
+1068,360,2,"Count: 360
 
-Density: 2",end_turn,,,1869,13,300
+Density: 2",end_turn,,,1869,13,365
 1075,187,2,"Count: 187
 
 Density: 2",end_turn,,,1921,13,24
-1077,2500,2,"Count: 2500
+1077,2400,2,"Count: 2400
 
-Density: 2",end_turn,,,1975,14,300
+Density: 2",end_turn,,,1975,14,450
 1080,312,2,"Count: 312
 
-Density: 2",end_turn,,,2020,13,300
+Density: 2",end_turn,,,2020,13,307
 1083,180,2,"Count: 180
 
 Density: 2",end_turn,,,1791,13,1
@@ -1146,8 +1149,9 @@ Density: 2",end_turn,,,1944,13,238
 1109,214,2,"Count: 214
 
 Density: 2",end_turn,,,1961,13,197
-1112,300,2,"Count: 300
-Density: 2",end_turn,,,1654,13,300
+1112,328,2,"Count: 328
+
+Density: 2",end_turn,,,1654,13,328
 1118,230,2,"Count: 230
 
 Density: 2",end_turn,,,1752,13,228
@@ -1201,9 +1205,9 @@ Density: 2",end_turn,,,2038,13,36
 1191,58,1,"Count: 58
 
 Density: 1",end_turn,,,1906,13,32
-1195,3000,2,"Count: 3000
+1195,1300,2,"Count: 1300
 
-Density: 2",end_turn,,,1906,14,300
+Density: 2",end_turn,,,1907,14,1246
 1196,156,1,"Count: 156
 
 Density: 1",end_turn,,,2003,13,153
@@ -1264,9 +1268,9 @@ Density: 2",end_turn,,,1775,13,123
 1258,159,2,"Count: 159
 
 Density: 2",end_turn,,,1836,13,159
-1259,2900,2,"Count: 2900
+1259,412,2,"Count: 412
 
-Density: 2",end_turn,,,2018,14,300
+Density: 2",end_turn,,,2018,13,334
 1265,128,1,"Count: 128
 
 Density: 1",end_turn,,,1869,13,131
@@ -1287,8 +1291,8 @@ Density: 1",end_turn,,,2134,13,79
 1277,62,2,"Count: 62
 
 Density: 2",end_turn,,,1907,13,16
-1284,412,2,"Count: 412
-Density: 2",end_turn,,,1961,13,300
+1284,654,2,"Count: 654
+Density: 2",end_turn,,,1961,13,654
 1286,27,1,"Count: 27
 
 Density: 1",end_turn,,,2002,13,26
@@ -1424,9 +1428,9 @@ Density: 1",end_turn,,,1971,280,7
 1419,58,1,"Count: 58
 
 Density: 1",end_turn,,,1753,13,55
-1421,4200,2,"Count: 4200
+1421,2150,2,"Count: 2150
 
-Density: 2",end_turn,,,2000,14,300
+Density: 2",end_turn,,,2000,14,529
 1422,6,1,"Count: 6
 
 Density: 1",end_turn,,,1890,13,2
@@ -1524,8 +1528,9 @@ Density: 1",end_turn,,,1929,594,35
 Density: 2",end_turn,,,1829,13,0
 1506,112,2,"Count: 112
 Density: 2",end_turn,,,1924,13,100
-1507,312,2,"Count: 312
-Density: 2",end_turn,,,1828,13,300
+1507,561,2,"Count: 561
+
+Density: 2",end_turn,,,1828,13,573
 1510,41,2,"Count: 41
 
 Density: 2",end_turn,,,1754,417,41
@@ -1582,15 +1587,15 @@ Density: 2",end_turn,,,1906,13,129
 1558,118,2,"Count: 118
 
 Density: 2",end_turn,,,1655,13,46
-1559,312,2,"Count: 312
+1559,318,2,"Count: 318
 
-Density: 2",end_turn,,,1914,13,300
+Density: 2",end_turn,,,1914,13,323
 1563,60,1,"Count: 60
 
 Density: 1",end_turn,,,1830,13,8
-1565,287,2,"Count: 287
+1565,352,2,"Count: 352
 
-Density: 2",end_turn,,,1827,13,300
+Density: 2",end_turn,,,1827,13,364
 1567,57,1,"Count: 57
 
 Density: 1",end_turn,,,2010,13,59
@@ -1654,9 +1659,9 @@ Density: 1",end_turn,,,1880,13,52
 Density: 1",end_turn,,,1661,13,8
 1624,160,2,"Count: 160
 Density: 2",end_turn,,,1910,236,21
-1625,300,2,"Count: 300
+1625,438,2,"Count: 438
 
-Density: 2",end_turn,,,1849,13,300
+Density: 2",end_turn,,,1849,13,438
 1635,412,2,"Count: 412
 
 Density: 2",end_turn,,,1903,13,92
@@ -1744,9 +1749,9 @@ Density: 2",end_turn,,,1756,13,294
 1719,36,1,"Count: 36
 
 Density: 1",end_turn,,,1907,13,36
-1720,320,2,"Count: 320
+1720,912,2,"Count: 912
 
-Density: 2",end_turn,,,2000,13,300
+Density: 2",end_turn,,,2000,13,937
 1722,412,2,"Count: 412
 
 Density: 2",end_turn,,,1900,13,9
@@ -1804,9 +1809,9 @@ Density: 2",end_turn,,,2039,13,50
 1775,72,1,"Count: 72
 
 Density: 1",end_turn,,,1962,358,1
-1779,780,2,"Count: 780
+1779,540,2,"Count: 540
 
-Density: 2",end_turn,,,2001,13,300
+Density: 2",end_turn,,,2001,13,570
 1780,37,2,"Count: 37
 Density: 2",end_turn,,,1849,13,20
 1783,139,2,"Count: 139
@@ -1818,9 +1823,8 @@ Density: 2",end_turn,,,1923,13,41
 1794,412,2,"Count: 412
 
 Density: 2",end_turn,,,1717,13,4
-1795,812,2,"Count: 812
-
-Density: 2",end_turn,,,1999,13,300
+1795,1420,2,"Count: 1420
+Density: 2",end_turn,,,1999,14,950
 1796,412,2,"Count: 412
 
 Density: 2",end_turn,,,1849,13,38
@@ -1840,9 +1844,9 @@ Density: 2",end_turn,,,1927,13,10
 1815,14,0,"Count: 14
 
 Density: 0",end_turn,,,1828,13,12
-1818,420,2,"Count: 420
+1818,379,2,"Count: 379
 
-Density: 2",end_turn,,,1931,13,300
+Density: 2",end_turn,,,1931,13,379
 1819,1200,2,"Count: 1200
 
 Density: 2",end_turn,,,1887,14,25
@@ -1851,9 +1855,9 @@ Density: 2",end_turn,,,1887,14,25
 Density: 2",end_turn,,,1884,13,116
 1827,88,2,"Count: 88
 Density: 2",end_turn,,,1886,13,82
-1828,320,2,"Count: 320
+1828,326,2,"Count: 326
 
-Density: 2",end_turn,,,1906,13,300
+Density: 2",end_turn,,,1906,13,329
 1830,262,2,"Count: 262
 
 Density: 2",end_turn,,,1810,13,246
@@ -1923,42 +1927,42 @@ Density: 1",end_turn,,,1773,13,29
 Density: 1",end_turn,,,1755,13,35
 1901,44,1,"Count: 44
 Density: 1",end_turn,,,1809,13,44
-1903,4000,2,"Count: 4000
+1903,780,2,"Count: 780
 
-Density: 2",end_turn,,,2096,14,300
-1904,412,2,"Count: 412
+Density: 2",end_turn,,,2096,13,771
+1904,464,2,"Count: 464
 
-Density: 2",end_turn,,,1734,13,300
+Density: 2",end_turn,,,1734,13,464
 1906,112,1,"Count: 112
 
 Density: 1",end_turn,,,1811,13,109
-1907,412,2,"Count: 412
+1907,835,2,"Count: 835
 
-Density: 2",end_turn,,,1963,13,300
-1911,65,1,"Count: 65
+Density: 2",end_turn,,,1963,13,835
+1911,88,2,"Count: 88
 
-Density: 1",end_turn,,,1751,360,300
+Density: 2",end_turn,,,1751,259,453
 1912,9,0,"Count: 9
 
 Density: 0",end_turn,,,1773,412,5
-1914,1450,2,"Count: 1450
+1914,712,2,"Count: 712
 
-Density: 2",end_turn,,,1851,14,300
+Density: 2",end_turn,,,1851,13,682
 1915,412,2,"Count: 412
 
 Density: 2",end_turn,,,1896,13,3
 1922,142,2,"Count: 142
 
 Density: 2",end_turn,,,2000,13,142
-1923,310,2,"Count: 310
+1923,410,2,"Count: 410
 
-Density: 2",end_turn,,,2097,13,300
+Density: 2",end_turn,,,2097,13,395
 1926,24,1,"Count: 24
 
 Density: 1",end_turn,,,1960,13,21
-1927,412,2,"Count: 412
+1927,812,2,"Count: 812
 
-Density: 2",end_turn,,,1753,13,300
+Density: 2",end_turn,,,1753,13,533
 1930,9,0,"Count: 9
 
 Density: 0",end_turn,,,1979,13,3
@@ -1985,9 +1989,9 @@ Density: 2",end_turn,,,1794,13,18
 1949,22,1,"Count: 22
 
 Density: 1",end_turn,,,1816,13,16
-1952,540,2,"Count: 540
+1952,468,2,"Count: 468
 
-Density: 2",end_turn,,,1999,13,300
+Density: 2",end_turn,,,1999,13,451
 1960,68,1,"Count: 68
 
 Density: 1",end_turn,,,1798,246,56
@@ -2028,9 +2032,9 @@ Density: 1",end_turn,,,1734,13,0
 1994,240,2,"Count: 240
 
 Density: 2",end_turn,,,1890,13,53
-1996,620,2,"Count: 620
+1996,780,2,"Count: 780
 
-Density: 2",end_turn,,,1942,13,300
+Density: 2",end_turn,,,1942,13,410
 2002,94,2,"Count: 94
 
 Density: 2",end_turn,,,1940,13,96
@@ -2062,9 +2066,8 @@ Density: 1",end_turn,,,1885,13,26
 2025,158,2,"Count: 158
 
 Density: 2",end_turn,,,1847,13,162
-2032,1200,2,"Count: 1200
-
-Density: 2",end_turn,,,1811,14,300
+2032,680,2,"Count: 680
+Density: 2",end_turn,,,1811,13,680
 2042,72,1,"Count: 72
 Density: 1",end_turn,,,1815,13,55
 2047,310,2,"Count: 310
@@ -2077,9 +2080,9 @@ Density: 2",end_turn,,,1801,13,65
 2054,160,2,"Count: 160
 
 Density: 2",end_turn,,,1849,13,158
-2056,312,2,"Count: 312
+2056,930,2,"Count: 930
 
-Density: 2",end_turn,,,1773,13,300
+Density: 2",end_turn,,,1773,13,984
 2061,210,2,"Count: 210
 
 Density: 2",end_turn,,,2058,13,66
@@ -2122,9 +2125,9 @@ Density: 2",end_turn,,,1656,174,136
 2099,12,0,"Count: 12
 
 Density: 0",end_turn,,,1925,13,12
-2100,412,2,"Count: 412
+2100,594,2,"Count: 594
 
-Density: 2",end_turn,,,2040,13,300
+Density: 2",end_turn,,,2040,13,594
 2102,92,2,"Count: 92
 
 Density: 2",end_turn,,,1791,13,66
@@ -2166,9 +2169,9 @@ Density: 2",end_turn,,,1829,13,39
 2153,41,1,"Count: 41
 
 Density: 1",end_turn,,,1717,13,23
-2154,412,2,"Count: 412
+2154,640,2,"Count: 640
 
-Density: 2",end_turn,,,1943,13,300
+Density: 2",end_turn,,,1943,13,620
 2156,1200,2,"Count: 1200
 
 Density: 2",end_turn,,,1813,14,300
@@ -2251,7 +2254,8 @@ Density: 2",end_turn,,,1868,13,7
 
 Density: 2",end_turn,,,1790,13,223
 2226,412,2,"Count: 412
-Density: 2",end_turn,,,2002,13,300
+
+Density: 2",end_turn,,,2002,13,308
 2227,0,0,"Count: 0
 
 Density: 0",end_turn,,,1852,13,0
@@ -2261,9 +2265,9 @@ Density: 1",end_turn,,,2061,13,27
 2231,112,2,"Count: 112
 
 Density: 2",end_turn,,,1923,13,99
-2236,850,2,"Count: 850
+2236,2140,2,"Count: 2140
 
-Density: 2",end_turn,,,1998,304,300
+Density: 2",end_turn,,,1998,14,570
 2246,22,1,"Count: 22
 
 Density: 1",end_turn,,,1942,13,14
@@ -2294,9 +2298,8 @@ Density: 2",end_turn,,,1884,558,1
 2270,16,1,"Count: 16
 
 Density: 1",end_turn,,,1862,13,4
-2272,480,2,"Count: 480
-
-Density: 2",end_turn,,,1773,13,300
+2272,386,2,"Count: 386
+Density: 2",end_turn,,,1773,13,386
 2273,87,2,"Count: 87
 
 Density: 2",end_turn,,,1961,13,22
@@ -2320,9 +2323,9 @@ Density: 1",end_turn,,,1924,393,38
 Density: 2",end_turn,,,1850,13,196
 2304,118,2,"Count: 118
 Density: 2",end_turn,,,1826,13,65
-2309,287,2,"Count: 287
+2309,317,2,"Count: 317
 
-Density: 2",end_turn,,,1926,13,300
+Density: 2",end_turn,,,1926,13,317
 2312,6,0,"Count: 6
 
 Density: 0",end_turn,,,2057,13,6
@@ -2337,12 +2340,13 @@ Density: 1",end_turn,,,1657,216,6
 Density: 1",end_turn,,,1748,13,124
 2322,1200,2,"Count: 1200
 
-Density: 2",end_turn,,,1752,14,300
+Density: 2",end_turn,,,1752,14,384
 2326,71,2,"Count: 71
 
 Density: 2",end_turn,,,1963,13,66
 2329,412,2,"Count: 412
-Density: 2",end_turn,,,1870,13,300
+
+Density: 2",end_turn,,,1870,13,365
 2331,41,1,"Count: 41
 Density: 1",end_turn,,,1962,13,37
 2332,85,2,"Count: 85
@@ -2354,9 +2358,9 @@ Density: 1",end_turn,,,1948,13,29
 2338,163,2,"Count: 163
 
 Density: 2",end_turn,,,1906,13,160
-2340,287,2,"Count: 287
+2340,768,2,"Count: 768
 
-Density: 2",end_turn,,,1978,13,300
+Density: 2",end_turn,,,1978,13,768
 2345,1200,2,"Count: 1200
 
 Density: 2",end_turn,,,1808,14,9
@@ -2376,8 +2380,7 @@ Density: 2",end_turn,,,1887,13,299
 
 Density: 0",end_turn,,,1827,13,0
 2358,312,2,"Count: 312
-
-Density: 2",end_turn,,,1803,13,300
+Density: 2",end_turn,,,1803,13,312
 2359,13,1,"Count: 13
 
 Density: 1",end_turn,,,1887,13,11
@@ -2386,7 +2389,7 @@ Density: 1",end_turn,,,1887,13,11
 Density: 2",end_turn,,,1849,13,274
 2363,412,2,"Count: 412
 
-Density: 2",end_turn,,,2059,13,300
+Density: 2",end_turn,,,2059,13,328
 2365,96,1,"Count: 96
 
 Density: 1",end_turn,,,1960,13,17
@@ -2541,7 +2544,8 @@ Density: 2",end_turn,,,1848,13,122
 
 Density: 2",end_turn,,,2116,13,96
 2518,412,2,"Count: 412
-Density: 2",end_turn,,,1828,13,300
+
+Density: 2",end_turn,,,1828,13,409
 2520,118,2,"Count: 118
 
 Density: 2",end_turn,,,1807,13,115
@@ -2560,9 +2564,9 @@ Density: 2",end_turn,,,1904,13,34
 2540,85,2,"Count: 85
 
 Density: 2",end_turn,,,1772,13,33
-2542,5000,2,"Count: 5000
+2542,853,2,"Count: 853
 
-Density: 2",end_turn,,,1814,14,300
+Density: 2",end_turn,,,1814,13,853
 2543,70,2,"Count: 70
 
 Density: 2",end_turn,,,2121,13,12
@@ -2631,9 +2635,9 @@ Density: 1",end_turn,,,1998,13,20
 2590,118,2,"Count: 118
 
 Density: 2",end_turn,,,1829,13,108
-2592,980,2,"Count: 980
+2592,1200,2,"Count: 1200
 
-Density: 2",end_turn,,,1640,13,300
+Density: 2",end_turn,,,1640,14,318
 2593,14,1,"Count: 14
 Density: 1",end_turn,,,1775,13,10
 2594,86,2,"Count: 86
@@ -2739,12 +2743,12 @@ Density: 0",end_turn,,,2039,13,9
 2711,211,2,"Count: 211
 
 Density: 2",end_turn,,,1849,559,11
-2714,2400,2,"Count: 2400
+2714,1400,2,"Count: 1400
 
-Density: 2",end_turn,,,2114,14,300
-2722,1200,2,"Count: 1200
+Density: 2",end_turn,,,2114,14,649
+2722,860,2,"Count: 860
 
-Density: 2",end_turn,,,1904,14,300
+Density: 2",end_turn,,,1904,13,877
 2723,112,2,"Count: 112
 
 Density: 2",end_turn,,,1845,13,115
@@ -2754,9 +2758,9 @@ Density: 1",end_turn,,,1885,445,23
 2725,96,1,"Count: 96
 
 Density: 1",end_turn,,,2003,13,43
-2728,312,2,"Count: 312
+2728,412,2,"Count: 412
 
-Density: 2",end_turn,,,1852,13,300
+Density: 2",end_turn,,,1852,13,377
 2731,112,2,"Count: 112
 
 Density: 2",end_turn,,,1809,13,100
@@ -2801,17 +2805,17 @@ Density: 2",end_turn,,,1904,13,31
 Density: 1",end_turn,,,2004,13,99
 2774,412,2,"Count: 412
 Density: 2",end_turn,,,1962,13,100
-2779,512,2,"Count: 512
+2779,412,2,"Count: 412
 
-Density: 2",end_turn,,,1965,13,300
+Density: 2",end_turn,,,1965,13,417
 2784,6,1,"Count: 6
 Density: 1",end_turn,,,1944,13,6
 2788,38,1,"Count: 38
 
 Density: 1",end_turn,,,1868,13,21
-2790,812,2,"Count: 812
+2790,587,2,"Count: 587
 
-Density: 2",end_turn,,,1755,13,300
+Density: 2",end_turn,,,1755,13,593
 2792,214,2,"Count: 214
 
 Density: 2",end_turn,,,1861,99,19
@@ -2827,9 +2831,9 @@ Density: 2",end_turn,,,1903,13,1
 2797,41,1,"Count: 41
 
 Density: 1",end_turn,,,1942,13,37
-2802,312,2,"Count: 312
+2802,342,2,"Count: 342
 
-Density: 2",end_turn,,,1715,13,300
+Density: 2",end_turn,,,1715,13,317
 2803,240,2,"Count: 240
 
 Density: 2",end_turn,,,1736,13,31
@@ -2903,9 +2907,9 @@ Density: 2",end_turn,,,1755,13,136
 2890,38,1,"Count: 38
 
 Density: 1",end_turn,,,2000,13,32
-2892,480,2,"Count: 480
+2892,412,2,"Count: 412
 
-Density: 2",end_turn,,,1867,13,300
+Density: 2",end_turn,,,1867,13,315
 2893,42,1,"Count: 42
 
 Density: 1",end_turn,,,1965,433,48
@@ -2929,24 +2933,24 @@ Density: 1",end_turn,,,1909,13,18
 2919,37,1,"Count: 37
 
 Density: 1",end_turn,,,1906,13,24
-2921,540,2,"Count: 540
+2921,612,2,"Count: 612
 
-Density: 2",end_turn,,,1845,13,300
+Density: 2",end_turn,,,1845,13,408
 2923,142,2,"Count: 142
 
 Density: 2",end_turn,,,1734,13,78
 2924,210,2,"Count: 210
 
 Density: 2",end_turn,,,1925,13,36
-2925,2400,2,"Count: 2400
+2925,4200,2,"Count: 4200
 
-Density: 2",end_turn,,,1961,14,300
-2927,300,2,"Count: 300
+Density: 2",end_turn,,,1961,14,488
+2927,512,2,"Count: 512
 
-Density: 2",end_turn,,,1869,13,300
-2931,1200,2,"Count: 1200
+Density: 2",end_turn,,,1869,13,589
+2931,1156,2,"Count: 1156
 
-Density: 2",end_turn,,,1944,14,300
+Density: 2",end_turn,,,1945,14,1156
 2935,312,2,"Count: 312
 
 Density: 2",end_turn,,,1829,13,54
@@ -2972,9 +2976,9 @@ Density: 2",end_turn,,,1907,13,61
 2953,91,2,"Count: 91
 
 Density: 2",end_turn,,,1885,206,91
-2954,312,2,"Count: 312
+2954,361,2,"Count: 361
 
-Density: 2",end_turn,,,2039,13,300
+Density: 2",end_turn,,,2039,13,354
 2959,312,2,"Count: 312
 Density: 2",end_turn,,,1678,13,298
 2961,148,2,"Count: 148
@@ -2984,7 +2988,8 @@ Density: 2",end_turn,,,1804,13,151
 
 Density: 2",end_turn,,,1924,13,63
 2963,412,2,"Count: 412
-Density: 2",end_turn,,,1946,13,300
+
+Density: 2",end_turn,,,1946,13,388
 2965,64,2,"Count: 64
 Density: 2",end_turn,,,2005,13,64
 2966,25,2,"Count: 25
@@ -3055,9 +3060,9 @@ Density: 2",end_turn,,,1941,13,163
 3033,214,2,"Count: 214
 
 Density: 2",end_turn,,,1807,13,86
-3034,412,2,"Count: 412
+3034,712,2,"Count: 712
 
-Density: 2",end_turn,,,1808,13,300
+Density: 2",end_turn,,,1808,13,705
 3035,42,1,"Count: 42
 
 Density: 1",end_turn,,,1981,13,8
@@ -3130,12 +3135,12 @@ Density: 2",end_turn,,,1797,13,58
 3126,38,1,"Count: 38
 
 Density: 1",end_turn,,,2001,13,31
-3128,320,2,"Count: 320
+3128,352,2,"Count: 352
 
-Density: 2",end_turn,,,1814,13,300
-3135,1200,2,"Count: 1200
+Density: 2",end_turn,,,1814,13,352
+3135,412,2,"Count: 412
 
-Density: 2",end_turn,,,1833,14,300
+Density: 2",end_turn,,,1833,184,326
 3137,89,1,"Count: 89
 
 Density: 1",end_turn,,,1811,13,86
@@ -3184,9 +3189,9 @@ Density: 2",end_turn,,,1831,13,131
 Density: 2",end_turn,,,1715,13,59
 3182,31,1,"Count: 31
 Density: 1",end_turn,,,1757,13,27
-3187,1200,2,"Count: 1200
+3187,2850,2,"Count: 2850
 
-Density: 2",end_turn,,,2001,14,300
+Density: 2",end_turn,,,2001,14,323
 3193,27,1,"Count: 27
 Density: 1",end_turn,,,1629,13,19
 3198,52,2,"Count: 52
@@ -3269,9 +3274,9 @@ Density: 2",end_turn,,,1810,13,135
 3274,127,2,"Count: 127
 
 Density: 2",end_turn,,,1981,13,140
-3275,300,2,"Count: 300
+3275,391,2,"Count: 391
 
-Density: 2",end_turn,,,1849,13,300
+Density: 2",end_turn,,,1849,13,391
 3276,41,2,"Count: 41
 
 Density: 2",end_turn,,,1828,13,26
@@ -3325,9 +3330,9 @@ Density: 0",end_turn,,,1921,13,4
 3340,38,0,"Count: 38
 
 Density: 0",end_turn,,,2045,13,14
-3342,298,2,"Count: 298
+3342,557,2,"Count: 557
 
-Density: 2",end_turn,,,1809,153,300
+Density: 2",end_turn,,,1809,13,557
 3344,88,2,"Count: 88
 
 Density: 2",end_turn,,,2020,13,86
@@ -3356,9 +3361,9 @@ Density: 2",end_turn,,,1908,13,78
 3362,118,2,"Count: 118
 
 Density: 2",end_turn,,,2027,13,53
-3363,240,2,"Count: 240
+3363,47,2,"Count: 47
 
-Density: 2",end_turn,,,1813,197,300
+Density: 2",end_turn,,,1813,13,498
 3364,151,2,"Count: 151
 
 Density: 2",end_turn,,,1923,13,146
@@ -3401,9 +3406,9 @@ Density: 1",end_turn,,,1876,13,10
 Density: 1",end_turn,,,1774,225,75
 3395,35,2,"Count: 35
 Density: 2",end_turn,,,1764,13,33
-3396,312,2,"Count: 312
+3396,412,2,"Count: 412
 
-Density: 2",end_turn,,,1904,13,300
+Density: 2",end_turn,,,1904,13,321
 3397,118,2,"Count: 118
 
 Density: 2",end_turn,,,1904,196,89
@@ -3453,9 +3458,9 @@ Density: 1",end_turn,,,1981,13,32
 3448,17,1,"Count: 17
 
 Density: 1",end_turn,,,1982,13,5
-3450,812,2,"Count: 812
+3450,312,2,"Count: 312
 
-Density: 2",end_turn,,,1883,13,300
+Density: 2",end_turn,,,1883,13,304
 3452,22,1,"Count: 22
 
 Density: 1",end_turn,,,1904,13,17
@@ -3480,9 +3485,9 @@ Density: 2",end_turn,,,1944,13,100
 3466,58,1,"Count: 58
 
 Density: 1",end_turn,,,1925,13,58
-3477,310,2,"Count: 310
+3477,341,2,"Count: 341
 
-Density: 2",end_turn,,,2060,13,300
+Density: 2",end_turn,,,2060,13,337
 3478,52,1,"Count: 52
 
 Density: 1",end_turn,,,1906,13,54
@@ -3537,30 +3542,30 @@ Density: 1",end_turn,,,2018,195,4
 3528,16,0,"Count: 16
 
 Density: 0",end_turn,,,2078,386,17
-3529,4000,2,"Count: 4000
+3529,812,2,"Count: 812
 
-Density: 2",end_turn,,,2001,14,300
+Density: 2",end_turn,,,2001,13,347
 3530,31,2,"Count: 31
 
 Density: 2",end_turn,,,1926,13,25
 3531,287,2,"Count: 287
 
 Density: 2",end_turn,,,1961,13,60
-3534,320,2,"Count: 320
+3534,287,2,"Count: 287
 
-Density: 2",end_turn,,,1865,13,300
+Density: 2",end_turn,,,1865,13,301
 3536,22,1,"Count: 22
 
 Density: 1",end_turn,,,1906,13,19
 3538,150,2,"Count: 150
 
 Density: 2",end_turn,,,1908,13,0
-3539,1200,2,"Count: 1200
+3539,812,2,"Count: 812
 
-Density: 2",end_turn,,,1866,14,300
-3544,312,2,"Count: 312
+Density: 2",end_turn,,,1866,13,831
+3544,372,2,"Count: 372
 
-Density: 2",end_turn,,,1811,13,300
+Density: 2",end_turn,,,1811,13,375
 3547,52,2,"Count: 52
 
 Density: 2",end_turn,,,1792,13,38
@@ -3573,15 +3578,15 @@ Density: 2",end_turn,,,1905,14,17
 3551,218,2,"Count: 218
 
 Density: 2",end_turn,,,1962,13,220
-3552,2400,2,"Count: 2400
+3552,421,2,"Count: 421
 
-Density: 2",end_turn,,,2038,14,300
-3555,312,2,"Count: 312
+Density: 2",end_turn,,,2038,208,407
+3555,448,2,"Count: 448
 
-Density: 2",end_turn,,,1900,13,300
-3560,380,2,"Count: 380
+Density: 2",end_turn,,,1900,13,448
+3560,812,2,"Count: 812
 
-Density: 2",end_turn,,,1945,382,300
+Density: 2",end_turn,,,1945,13,829
 3561,38,2,"Count: 38
 
 Density: 2",end_turn,,,1925,13,24
@@ -3644,9 +3649,9 @@ Density: 1",end_turn,,,1713,185,23
 3616,28,0,"Count: 28
 
 Density: 0",end_turn,,,1847,324,11
-3617,287,2,"Count: 287
+3617,318,2,"Count: 318
 
-Density: 2",end_turn,,,2039,13,300
+Density: 2",end_turn,,,2039,13,325
 3621,210,2,"Count: 210
 
 Density: 2",end_turn,,,1837,13,195
@@ -3664,31 +3669,31 @@ Density: 1",end_turn,,,1864,13,9
 Density: 1",end_turn,,,1864,13,23
 3631,412,2,"Count: 412
 
-Density: 2",end_turn,,,1942,13,300
+Density: 2",end_turn,,,1942,13,426
 3637,72,1,"Count: 72
 
 Density: 1",end_turn,,,1864,13,69
-3644,2400,2,"Count: 2400
+3644,1200,2,"Count: 1200
 
-Density: 2",end_turn,,,1909,14,300
+Density: 2",end_turn,,,1909,14,518
 3651,150,2,"Count: 150
 
 Density: 2",end_turn,,,1638,13,28
-3652,300,2,"Count: 300
+3652,645,2,"Count: 645
 
-Density: 2",end_turn,,,1809,13,300
-3654,320,2,"Count: 320
+Density: 2",end_turn,,,1809,13,645
+3654,340,2,"Count: 340
 
-Density: 2",end_turn,,,2115,13,300
+Density: 2",end_turn,,,2115,13,326
 3656,112,2,"Count: 112
 
 Density: 2",end_turn,,,2000,13,55
 3657,212,2,"Count: 212
 
 Density: 2",end_turn,,,1964,290,36
-3658,4200,2,"Count: 4200
+3658,1074,2,"Count: 1074
 
-Density: 2",end_turn,,,1923,14,300
+Density: 2",end_turn,,,1924,14,1074
 3663,27,1,"Count: 27
 
 Density: 1",end_turn,,,1904,13,16
@@ -3697,9 +3702,9 @@ Density: 1",end_turn,,,1904,13,16
 Density: 2",end_turn,,,2061,203,198
 3668,186,2,"Count: 186
 Density: 2",end_turn,,,1847,13,35
-3671,287,2,"Count: 287
+3671,438,2,"Count: 438
 
-Density: 2",end_turn,,,1750,13,300
+Density: 2",end_turn,,,1750,13,442
 3673,30,2,"Count: 30
 
 Density: 2",end_turn,,,1980,374,8
@@ -3765,9 +3770,9 @@ Density: 1",end_turn,,,1908,13,28
 3723,52,1,"Count: 52
 
 Density: 1",end_turn,,,1945,177,2
-3726,1400,2,"Count: 1400
+3726,412,2,"Count: 412
 
-Density: 2",end_turn,,,1924,14,300
+Density: 2",end_turn,,,1924,13,361
 3727,68,2,"Count: 68
 
 Density: 2",end_turn,,,2119,243,52
@@ -3776,9 +3781,8 @@ Density: 2",end_turn,,,2119,243,52
 Density: 2",end_turn,,,1885,13,144
 3729,52,2,"Count: 52
 Density: 2",end_turn,,,2020,13,10
-3734,312,2,"Count: 312
-
-Density: 2",end_turn,,,1944,13,300
+3734,556,2,"Count: 556
+Density: 2",end_turn,,,1944,13,556
 3735,27,1,"Count: 27
 
 Density: 1",end_turn,,,1868,13,20
@@ -3800,9 +3804,9 @@ Density: 1",end_turn,,,1982,13,19
 3757,37,1,"Count: 37
 
 Density: 1",end_turn,,,1981,13,21
-3758,412,2,"Count: 412
+3758,438,2,"Count: 438
 
-Density: 2",end_turn,,,1978,13,300
+Density: 2",end_turn,,,1978,13,444
 3759,150,2,"Count: 150
 
 Density: 2",end_turn,,,1692,13,155
@@ -3827,8 +3831,9 @@ Density: 2",end_turn,,,1905,13,126
 3770,96,1,"Count: 96
 
 Density: 1",end_turn,,,1767,13,79
-3775,412,2,"Count: 412
-Density: 2",end_turn,,,1943,13,300
+3775,312,2,"Count: 312
+
+Density: 2",end_turn,,,1943,13,320
 3779,62,2,"Count: 62
 
 Density: 2",end_turn,,,1905,13,57
@@ -3838,9 +3843,9 @@ Density: 2",end_turn,,,1840,13,197
 3781,21,1,"Count: 21
 
 Density: 1",end_turn,,,1925,13,20
-3783,310,2,"Count: 310
+3783,412,2,"Count: 412
 
-Density: 2",end_turn,,,1948,13,300
+Density: 2",end_turn,,,1948,13,386
 3786,96,2,"Count: 96
 Density: 2",end_turn,,,1942,13,21
 3787,52,2,"Count: 52
@@ -3961,9 +3966,8 @@ Density: 2",end_turn,,,1735,13,155
 3907,8,0,"Count: 8
 
 Density: 0",end_turn,,,1913,13,6
-3910,300,2,"Count: 300
-
-Density: 2",end_turn,,,1902,13,300
+3910,342,2,"Count: 342
+Density: 2",end_turn,,,1902,13,342
 3911,9,1,"Count: 9
 
 Density: 1",end_turn,,,1851,13,4
@@ -3984,14 +3988,14 @@ Density: 2",end_turn,,,1979,13,41
 3923,58,2,"Count: 58
 
 Density: 2",end_turn,,,1884,122,32
-3925,312,2,"Count: 312
+3925,436,2,"Count: 436
 
-Density: 2",end_turn,,,2041,13,300
+Density: 2",end_turn,,,2041,13,436
 3927,24,0,"Count: 24
 Density: 0",end_turn,,,1959,13,24
-3930,300,2,"Count: 300
+3930,493,2,"Count: 493
 
-Density: 2",end_turn,,,1945,13,300
+Density: 2",end_turn,,,1945,13,493
 3933,412,2,"Count: 412
 
 Density: 2",end_turn,,,1934,13,18
@@ -4035,9 +4039,9 @@ Density: 1",end_turn,,,2118,13,15
 3968,1200,2,"Count: 1200
 
 Density: 2",end_turn,,,1826,14,297
-3969,312,2,"Count: 312
+3969,354,2,"Count: 354
 
-Density: 2",end_turn,,,1886,13,300
+Density: 2",end_turn,,,1886,13,354
 3971,163,1,"Count: 163
 
 Density: 1",end_turn,,,1790,13,166
@@ -4105,15 +4109,15 @@ Density: 2",end_turn,,,1730,13,56
 4044,180,2,"Count: 180
 
 Density: 2",end_turn,,,1830,13,5
-4046,340,2,"Count: 340
+4046,372,2,"Count: 372
 
-Density: 2",end_turn,,,1773,13,300
+Density: 2",end_turn,,,1773,13,375
 4047,23,2,"Count: 23
 
 Density: 2",end_turn,,,2001,13,8
-4048,340,2,"Count: 340
+4048,585,2,"Count: 585
 
-Density: 2",end_turn,,,1962,13,300
+Density: 2",end_turn,,,1962,13,607
 4053,15,0,"Count: 15
 
 Density: 0",end_turn,,,1925,358,2
@@ -4161,9 +4165,9 @@ Density: 1",end_turn,,,1960,13,11
 Density: 2",end_turn,,,1937,13,16
 4090,16,0,"Count: 16
 Density: 0",end_turn,,,1697,13,16
-4092,287,2,"Count: 287
+4092,337,2,"Count: 337
 
-Density: 2",end_turn,,,1789,13,300
+Density: 2",end_turn,,,1789,13,337
 4093,78,1,"Count: 78
 
 Density: 1",end_turn,,,1812,13,75
@@ -4193,18 +4197,18 @@ Density: 1",end_turn,,,1925,13,34
 4118,190,2,"Count: 190
 
 Density: 2",end_turn,,,1866,13,43
-4119,1200,2,"Count: 1200
+4119,1057,2,"Count: 1057
 
-Density: 2",end_turn,,,2006,14,300
+Density: 2",end_turn,,,2007,14,1057
 4122,46,2,"Count: 46
 
 Density: 2",end_turn,,,1730,13,27
-4126,1100,2,"Count: 1100
+4126,1200,2,"Count: 1200
 
-Density: 2",end_turn,,,2041,232,300
-4127,1800,2,"Count: 1800
+Density: 2",end_turn,,,2041,14,746
+4127,3200,2,"Count: 3200
 
-Density: 2",end_turn,,,1864,14,300
+Density: 2",end_turn,,,1864,14,949
 4128,113,2,"Count: 113
 
 Density: 2",end_turn,,,1997,13,113
@@ -4228,9 +4232,9 @@ Density: 1",end_turn,,,1864,13,29
 4140,137,2,"Count: 137
 
 Density: 2",end_turn,,,1867,13,137
-4141,1200,2,"Count: 1200
+4141,640,2,"Count: 640
 
-Density: 2",end_turn,,,1925,14,300
+Density: 2",end_turn,,,1925,13,560
 4143,41,1,"Count: 41
 
 Density: 1",end_turn,,,2112,13,17
@@ -4293,9 +4297,9 @@ Density: 2",end_turn,,,1980,13,26
 4182,41,1,"Count: 41
 
 Density: 1",end_turn,,,1918,13,23
-4193,296,2,"Count: 296
+4193,312,2,"Count: 312
 
-Density: 2",end_turn,,,2003,13,300
+Density: 2",end_turn,,,2003,13,309
 4195,1,0,"Count: 1
 Density: 0",end_turn,,,1982,13,0
 4199,138,2,"Count: 138
@@ -4304,9 +4308,9 @@ Density: 2",end_turn,,,1924,13,132
 4201,62,2,"Count: 62
 
 Density: 2",end_turn,,,1674,13,53
-4202,312,2,"Count: 312
+4202,301,2,"Count: 301
 
-Density: 2",end_turn,,,1910,13,300
+Density: 2",end_turn,,,1910,13,301
 4204,241,2,"Count: 241
 
 Density: 2",end_turn,,,1876,143,241
@@ -4315,9 +4319,9 @@ Density: 2",end_turn,,,2002,13,111
 4210,41,2,"Count: 41
 
 Density: 2",end_turn,,,1908,13,22
-4211,312,2,"Count: 312
+4211,412,2,"Count: 412
 
-Density: 2",end_turn,,,1815,13,300
+Density: 2",end_turn,,,1815,13,301
 4214,22,1,"Count: 22
 
 Density: 1",end_turn,,,1902,13,13
@@ -4333,9 +4337,9 @@ Density: 2",end_turn,,,1926,14,0
 Density: 1",end_turn,,,1869,13,7
 4222,412,2,"Count: 412
 Density: 2",end_turn,,,1735,13,154
-4227,312,2,"Count: 312
+4227,812,2,"Count: 812
 
-Density: 2",end_turn,,,1845,13,300
+Density: 2",end_turn,,,1845,13,818
 4230,1100,2,"Count: 1100
 
 Density: 2",end_turn,,,1930,244,68
@@ -4397,9 +4401,9 @@ Density: 1",end_turn,,,2023,13,11
 4295,181,2,"Count: 181
 
 Density: 2",end_turn,,,1732,13,178
-4296,287,2,"Count: 287
+4296,362,2,"Count: 362
 
-Density: 2",end_turn,,,1888,13,300
+Density: 2",end_turn,,,1888,13,369
 4297,210,2,"Count: 210
 
 Density: 2",end_turn,,,1910,13,193
@@ -4433,9 +4437,9 @@ Density: 1",end_turn,,,1735,13,27
 4318,58,1,"Count: 58
 
 Density: 1",end_turn,,,1924,13,51
-4322,920,2,"Count: 920
+4322,450,2,"Count: 450
 
-Density: 2",end_turn,,,1681,13,300
+Density: 2",end_turn,,,1681,13,450
 4323,9,0,"Count: 9
 Density: 0",end_turn,,,1867,13,9
 4324,620,2,"Count: 620
@@ -4443,21 +4447,21 @@ Density: 0",end_turn,,,1867,13,9
 Density: 2",end_turn,,,1645,13,40
 4325,42,1,"Count: 42
 Density: 1",end_turn,,,1908,13,17
-4327,412,2,"Count: 412
+4327,1342,2,"Count: 1342
 
-Density: 2",end_turn,,,2046,13,300
+Density: 2",end_turn,,,2047,14,1378
 4328,1200,2,"Count: 1200
 
-Density: 2",end_turn,,,1849,14,300
+Density: 2",end_turn,,,1849,14,350
 4333,61,2,"Count: 61
 
 Density: 2",end_turn,,,1846,13,58
 4334,27,1,"Count: 27
 
 Density: 1",end_turn,,,1925,13,36
-4336,2500,2,"Count: 2500
+4336,412,2,"Count: 412
 
-Density: 2",end_turn,,,1791,14,300
+Density: 2",end_turn,,,1791,13,331
 4341,180,2,"Count: 180
 
 Density: 2",end_turn,,,1970,13,104

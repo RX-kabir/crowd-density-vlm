@@ -1,0 +1,29 @@
+{
+ "gpt_5shot": {
+  "rows": 153,
+  "unparsed_count": 0,
+  "stopped_early": 0,
+  "retried": 0,
+  "check_match": 5,
+  "check_total": 20,
+  "cost_usd": 0.1892
+ },
+ "gpt_zeroshot": {
+  "rows": 153,
+  "unparsed_count": 0,
+  "stopped_early": 0,
+  "retried": 0,
+  "check_match": 6,
+  "check_total": 20,
+  "cost_usd": 0.1382
+ },
+ "gpt_densitydef": {
+  "rows": 153,
+  "unparsed_count": 0,
+  "stopped_early": 0,
+  "retried": 0,
+  "check_match": 5,
+  "check_total": 20,
+  "cost_usd": 0.1794
+ }
+}

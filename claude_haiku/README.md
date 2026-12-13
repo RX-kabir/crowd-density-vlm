@@ -13,7 +13,9 @@ claude_haiku/
 
 **Status:** notebooks built and tested offline with a mock of the Anthropic API, then run for real. **All six conditions are done**: 5-shot A/B (`Five_Shot/`), zero-shot A/B (`Zero_Shot/`) and zero-shot + density definition A/B (`Zero_Shot_Density/`), each with findings, figures and CSVs.
 
-**Note (fixed):** the first notebook version did not write the `yolo_predicted_count` column into the Experiment B CSV. The notebooks are fixed; the repository copy of `haiku_experiment_B*.csv` had the column added by merging `yolo/yolo_predictions.csv`. If you re-run an Experiment B notebook from an older copy, download the regenerated one first.
+**Note (fixed):** the first notebook version did not write the `yolo_predicted_count` column into the Experiment B CSV. The notebooks are fixed; the repository copy of `haiku_experiment_B*.csv` had the column added afterwards. If you re-run an Experiment B notebook from an older copy, download the regenerated one first.
+
+**Re-run after the YOLO limit fix (13 December 2026):** the first runs saw YOLO counts cut at 300. The 133 images whose count changed were asked again with [`../scripts/yolo_cap_rerun/YOLO_cap_rerun_Claude.ipynb`](../scripts/yolo_cap_rerun/YOLO_cap_rerun_Claude.ipynb) and merged into the `*_experiment_B*.csv` files.
 
 ## How to run (Colab, CPU runtime)
 1. Put `Phase5_Input.zip` in `MyDrive/CrowdDensityResearch/` and add the Colab **Secret** `ANTHROPIC_API_KEY`.

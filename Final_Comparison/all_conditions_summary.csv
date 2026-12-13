@@ -1,43 +1,43 @@
 model,condition,experiment,yolo_count_in_prompt,source,from_raw_csv,n_valid_counts,MAE,RMSE,MAPE_pct,n_valid_density,density_accuracy_pct,density_precision_pct,density_recall_pct,density_f1_pct
 Qwen2.5-VL-3B,5-shot,A,no,qwen/Five_Shot/qwen_experiment_A_evaluated.csv,False,1600,404.15,1203.67,329.41,1600,67.5,63.47,67.5,63.25
-Qwen2.5-VL-3B,5-shot,B,yes,qwen/Five_Shot/qwen_experiment_B_evaluated.csv,False,1600,259.16,884.06,133.52,1600,57.94,60.02,57.94,58.73
+Qwen2.5-VL-3B,5-shot,B,uncapped,qwen/Five_Shot/qwen_experiment_B_evaluated.csv,False,1600,243.58,868.52,131.96,1600,58.13,60.04,58.13,58.85
 Qwen2.5-VL-3B,Zero-shot,A,no,qwen/Zero_Shot/qwen_experiment_A_zeroshot_evaluated.csv,False,1600,725.92,2469.95,194.24,1600,66.75,63.42,66.75,54.85
-Qwen2.5-VL-3B,Zero-shot,B,yes,qwen/Zero_Shot/qwen_experiment_B_zeroshot_evaluated.csv,False,1600,262.36,922.89,67.82,1600,65.81,58.4,65.81,55.71
+Qwen2.5-VL-3B,Zero-shot,B,uncapped,qwen/Zero_Shot/qwen_experiment_B_zeroshot_evaluated.csv,False,1600,248.52,906.2,66.58,1600,65.81,58.4,65.81,55.71
 Qwen2.5-VL-3B,Zero-shot + density definition,A,no,qwen/Zero_Shot_Density/qwen_experiment_A_zeroshot_densitydef.csv,True,1600,694.18,2692.04,174.09,1600,68.0,66.31,68.0,58.02
-Qwen2.5-VL-3B,Zero-shot + density definition,B,yes,qwen/Zero_Shot_Density/qwen_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,258.27,909.44,66.7,1600,66.69,58.07,66.69,58.4
+Qwen2.5-VL-3B,Zero-shot + density definition,B,uncapped,qwen/Zero_Shot_Density/qwen_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,241.81,889.4,65.16,1600,66.69,58.07,66.69,58.4
 LLaVA-Interleave-0.5B,5-shot,A,no,llava/Five_Shot/llava_experiment_A_evaluated.csv,False,1577,503.34,1184.49,1013.03,1597,47.96,51.53,47.96,49.51
-LLaVA-Interleave-0.5B,5-shot,B,yes,llava/Five_Shot/llava_experiment_B_evaluated.csv,False,1597,321.11,784.55,524.81,1600,37.75,50.26,37.75,41.4
+LLaVA-Interleave-0.5B,5-shot,B,uncapped,llava/Five_Shot/llava_experiment_B_evaluated.csv,False,1597,307.23,768.82,523.31,1600,38.94,50.99,38.94,42.57
 LLaVA-Interleave-0.5B,Zero-shot,A,no,llava/Zero_Shot/llava_experiment_A_zeroshot_evaluated.csv,False,617,380.67,683.61,216.31,653,12.71,1.64,12.71,2.9
-LLaVA-Interleave-0.5B,Zero-shot,B,yes,llava/Zero_Shot/llava_experiment_B_zeroshot_evaluated.csv,False,1599,233.86,679.08,53.29,1600,14.56,5.55,14.56,4.65
+LLaVA-Interleave-0.5B,Zero-shot,B,uncapped,llava/Zero_Shot/llava_experiment_B_zeroshot_evaluated.csv,False,1599,215.82,649.53,51.63,1600,14.56,5.29,14.56,4.65
 LLaVA-Interleave-0.5B,Zero-shot + density definition,A,no,llava/Zero_Shot_Density/llava_experiment_A_zeroshot_densitydef_evaluated.csv,False,361,411.84,747.17,269.81,427,14.52,2.11,14.52,3.68
-LLaVA-Interleave-0.5B,Zero-shot + density definition,B,yes,llava/Zero_Shot_Density/llava_experiment_B_zeroshot_densitydef_evaluated.csv,False,1598,235.07,680.04,55.71,1599,14.2,5.25,14.2,4.01
+LLaVA-Interleave-0.5B,Zero-shot + density definition,B,uncapped,llava/Zero_Shot_Density/llava_experiment_B_zeroshot_densitydef_evaluated.csv,False,1598,217.02,650.52,54.05,1598,14.21,4.79,14.21,4.02
 Gemma 3 (4B),5-shot,A,no,gemma/Five_Shot/gemma_experiment_A_evaluated.csv,False,1600,264.87,950.48,104.21,1600,69.0,76.27,69.0,67.15
-Gemma 3 (4B),5-shot,B,yes,gemma/Five_Shot/gemma_experiment_B_evaluated.csv,False,1600,240.83,881.38,89.76,1600,66.44,71.79,66.44,62.25
+Gemma 3 (4B),5-shot,B,uncapped,gemma/Five_Shot/gemma_experiment_B_evaluated.csv,False,1600,228.92,868.59,88.51,1600,66.56,71.85,66.56,62.34
 Gemma 3 (4B),Zero-shot,A,no,gemma/Zero_Shot/gemma_experiment_A_zeroshot_evaluated.csv,False,1599,332.24,2687.4,61.82,1600,64.69,77.01,64.69,63.17
-Gemma 3 (4B),Zero-shot,B,yes,gemma/Zero_Shot/gemma_experiment_B_zeroshot_evaluated.csv,False,1600,234.54,882.49,56.67,1600,64.69,77.7,64.69,63.28
+Gemma 3 (4B),Zero-shot,B,uncapped,gemma/Zero_Shot/gemma_experiment_B_zeroshot_evaluated.csv,False,1600,222.54,867.36,55.78,1600,64.62,77.68,64.62,63.23
 Gemma 3 (4B),Zero-shot + density definition,A,no,gemma/Zero_Shot_Density/gemma_experiment_A_zeroshot_densitydef_evaluated.csv,False,1599,326.5,2397.06,66.12,1600,42.5,79.81,42.5,42.85
-Gemma 3 (4B),Zero-shot + density definition,B,yes,gemma/Zero_Shot_Density/gemma_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,245.46,926.05,58.98,1600,37.44,66.7,37.44,36.35
+Gemma 3 (4B),Zero-shot + density definition,B,uncapped,gemma/Zero_Shot_Density/gemma_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,232.01,910.75,57.87,1600,37.31,66.66,37.31,36.19
 GPT-6.1 Terra,5-shot,A,no,gpt/Five_Shot/gpt_experiment_A_evaluated.csv,False,1600,140.21,599.8,50.17,1600,77.81,77.24,77.81,77.25
-GPT-6.1 Terra,5-shot,B,yes,gpt/Five_Shot/gpt_experiment_B_evaluated.csv,False,1600,138.11,494.14,29.97,1600,77.81,77.67,77.81,77.52
+GPT-6.1 Terra,5-shot,B,uncapped,gpt/Five_Shot/gpt_experiment_B_evaluated.csv,False,1600,140.53,508.04,29.74,1600,77.81,77.67,77.81,77.52
 GPT-6.1 Terra,Zero-shot,A,no,gpt/Zero_Shot/gpt_experiment_A_zeroshot_evaluated.csv,False,1600,198.45,773.75,54.86,1600,75.19,73.5,75.19,71.0
-GPT-6.1 Terra,Zero-shot,B,yes,gpt/Zero_Shot/gpt_experiment_B_zeroshot_evaluated.csv,False,1600,133.87,490.77,45.64,1600,76.25,75.62,76.25,72.77
+GPT-6.1 Terra,Zero-shot,B,uncapped,gpt/Zero_Shot/gpt_experiment_B_zeroshot_evaluated.csv,False,1600,134.84,494.32,45.43,1600,76.25,75.62,76.25,72.77
 GPT-6.1 Terra,Zero-shot + density definition,A,no,gpt/Zero_Shot_Density/gpt_experiment_A_zeroshot_densitydef_evaluated.csv,False,1600,169.95,607.96,55.27,1600,78.88,80.49,78.88,76.68
-GPT-6.1 Terra,Zero-shot + density definition,B,yes,gpt/Zero_Shot_Density/gpt_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,137.52,558.98,36.19,1600,79.69,81.09,79.69,77.73
+GPT-6.1 Terra,Zero-shot + density definition,B,uncapped,gpt/Zero_Shot_Density/gpt_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,139.23,560.31,36.13,1600,79.62,81.05,79.62,77.68
 Claude Haiku 5.5,5-shot,A,no,claude_haiku/Five_Shot/haiku_experiment_A_evaluated.csv,False,1600,341.74,2024.21,91.64,1600,74.69,75.87,74.69,73.41
-Claude Haiku 5.5,5-shot,B,yes,claude_haiku/Five_Shot/haiku_experiment_B_evaluated.csv,False,1600,220.92,1100.55,44.26,1600,71.31,76.33,71.31,72.41
+Claude Haiku 5.5,5-shot,B,uncapped,claude_haiku/Five_Shot/haiku_experiment_B_evaluated.csv,False,1600,210.94,1096.75,42.73,1600,71.38,76.35,71.38,72.46
 Claude Haiku 5.5,Zero-shot,A,no,claude_haiku/Zero_Shot/haiku_experiment_A_zeroshot_evaluated.csv,False,1600,482.64,3396.9,69.81,1600,71.62,71.33,71.62,67.09
-Claude Haiku 5.5,Zero-shot,B,yes,claude_haiku/Zero_Shot/haiku_experiment_B_zeroshot_evaluated.csv,False,1600,237.11,1384.49,43.01,1600,70.31,70.04,70.31,65.97
+Claude Haiku 5.5,Zero-shot,B,uncapped,claude_haiku/Zero_Shot/haiku_experiment_B_zeroshot_evaluated.csv,False,1600,220.62,1367.09,41.26,1600,70.31,70.04,70.31,65.97
 Claude Haiku 5.5,Zero-shot + density definition,A,no,claude_haiku/Zero_Shot_Density/haiku_experiment_A_zeroshot_densitydef_evaluated.csv,False,1600,278.39,1845.96,49.19,1600,76.38,78.5,76.38,74.62
-Claude Haiku 5.5,Zero-shot + density definition,B,yes,claude_haiku/Zero_Shot_Density/haiku_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,207.0,1164.75,37.58,1600,75.38,78.55,75.38,74.5
+Claude Haiku 5.5,Zero-shot + density definition,B,uncapped,claude_haiku/Zero_Shot_Density/haiku_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,206.24,1169.95,36.75,1600,75.44,78.58,75.44,74.55
 Claude Sonnet 5.5,5-shot,A,no,claude_sonnet/Five_Shot/sonnet_experiment_A_evaluated.csv,False,1600,149.97,465.97,62.15,1600,77.94,79.93,77.94,78.48
-Claude Sonnet 5.5,5-shot,B,yes,claude_sonnet/Five_Shot/sonnet_experiment_B_evaluated.csv,False,1600,141.44,458.14,65.76,1600,77.44,79.34,77.44,78.05
+Claude Sonnet 5.5,5-shot,B,uncapped,claude_sonnet/Five_Shot/sonnet_experiment_B_evaluated.csv,False,1600,138.36,458.33,65.3,1600,77.44,79.34,77.44,78.05
 Claude Sonnet 5.5,Zero-shot,A,no,claude_sonnet/Zero_Shot/sonnet_experiment_A_zeroshot_evaluated.csv,False,1600,252.51,1626.03,45.54,1600,77.81,84.43,77.81,78.22
-Claude Sonnet 5.5,Zero-shot,B,yes,claude_sonnet/Zero_Shot/sonnet_experiment_B_zeroshot_evaluated.csv,False,1600,207.56,1237.58,36.73,1600,76.5,83.85,76.5,77.31
+Claude Sonnet 5.5,Zero-shot,B,uncapped,claude_sonnet/Zero_Shot/sonnet_experiment_B_zeroshot_evaluated.csv,False,1600,198.7,1232.68,35.97,1600,76.56,83.87,76.56,77.36
 Claude Sonnet 5.5,Zero-shot + density definition,A,no,claude_sonnet/Zero_Shot_Density/sonnet_experiment_A_zeroshot_densitydef_evaluated.csv,False,1600,232.8,1551.74,41.69,1600,78.12,83.31,78.12,79.28
-Claude Sonnet 5.5,Zero-shot + density definition,B,yes,claude_sonnet/Zero_Shot_Density/sonnet_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,182.59,970.49,34.87,1600,77.81,83.36,77.81,79.23
+Claude Sonnet 5.5,Zero-shot + density definition,B,uncapped,claude_sonnet/Zero_Shot_Density/sonnet_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,172.88,958.47,33.97,1600,77.88,83.44,77.88,79.29
 Gemma 4 12B,5-shot,A,no,gemma4/Five_Shot/gemma4_experiment_A_evaluated.csv,False,1600,166.92,612.04,67.4,1600,76.5,79.88,76.5,77.74
-Gemma 4 12B,5-shot,B,yes,gemma4/Five_Shot/gemma4_experiment_B_evaluated.csv,False,1600,240.44,1209.14,60.93,1600,73.69,79.22,73.69,75.42
+Gemma 4 12B,5-shot,B,uncapped,gemma4/Five_Shot/gemma4_experiment_B_evaluated.csv,False,1600,229.29,1202.91,59.68,1600,73.69,79.22,73.69,75.42
 Gemma 4 12B,Zero-shot,A,no,gemma4/Zero_Shot/gemma4_experiment_A_zeroshot_evaluated.csv,False,1600,142.88,503.84,46.26,1600,73.5,72.24,73.5,69.07
-Gemma 4 12B,Zero-shot,B,yes,gemma4/Zero_Shot/gemma4_experiment_B_zeroshot_evaluated.csv,False,1600,185.2,831.8,47.44,1600,72.81,70.82,72.81,67.95
+Gemma 4 12B,Zero-shot,B,uncapped,gemma4/Zero_Shot/gemma4_experiment_B_zeroshot_evaluated.csv,False,1600,181.89,813.38,46.71,1600,72.81,70.82,72.81,67.95
 Gemma 4 12B,Zero-shot + density definition,A,no,gemma4/Zero_Shot_Density/gemma4_experiment_A_zeroshot_densitydef_evaluated.csv,False,1600,144.78,512.73,38.26,1600,78.56,79.2,78.56,77.04
-Gemma 4 12B,Zero-shot + density definition,B,yes,gemma4/Zero_Shot_Density/gemma4_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,178.38,746.53,46.4,1600,78.19,78.56,78.19,76.49
+Gemma 4 12B,Zero-shot + density definition,B,uncapped,gemma4/Zero_Shot_Density/gemma4_experiment_B_zeroshot_densitydef_evaluated.csv,False,1600,174.79,746.2,45.78,1600,78.19,78.56,78.19,76.49

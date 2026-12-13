@@ -27,7 +27,7 @@
 | F1-score | 71.00% |
 | Valid predictions | 1600 / 1600 |
 
-**Against the YOLO baseline** (MAE 241.87, RMSE 737.65, MAPE 50.64% on the same 1600 images): GPT's MAE is lower, but its RMSE and MAPE are slightly *higher*. It is better than YOLO on typical error and marginally worse on extreme error — not uniformly better.
+**Against the YOLO baseline** (MAE 223.84, RMSE 710.56, MAPE 48.98% on the same 1600 images): GPT's MAE is lower, but its RMSE and MAPE are slightly *higher*. It is better than YOLO on typical error and marginally worse on extreme error — not uniformly better.
 
 **Against the open-source zero-shot Experiment A runs:**
 

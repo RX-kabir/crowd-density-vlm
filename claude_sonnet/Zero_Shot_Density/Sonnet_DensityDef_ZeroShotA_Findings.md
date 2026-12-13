@@ -35,7 +35,7 @@ The comparison baseline throughout is Claude Sonnet's own zero-shot Experiment A
 
 With the definition the three closed models end within 2.5 points of each other (Sonnet 78.12%, GPT 78.88%, Haiku 76.38%): the written rule lifts the weaker bare-label models to the level Sonnet already had. Caveat: Claude Sonnet 5.5 differs from the open models in scale, architecture, serving and in running without visible thinking, and — unlike the open-source runs — it is not deterministic.
 
-**Against YOLO** (MAE 241.87, RMSE 737.65, MAPE 50.64%): the new prompt beats YOLO on MAE (232.80, just) and MAPE (41.69%) but not on RMSE (1551.74).
+**Against YOLO** (MAE 223.84, RMSE 710.56, MAPE 48.98%): the new prompt beats YOLO on MAPE (41.69%) but not on MAE (232.80) or RMSE (1551.74).
 
 ---
 
@@ -96,7 +96,7 @@ Only the density-label section of the prompt changed, so no mechanistic effect o
 
 By ground-truth count — MAE / mean bias: 0–10: 1.8 / +1.7; 11–50: 7.6 / +1.6; 51–100: 27.2 / +4.2; 101–500: 105.8 / +16.7; 501–1,000: 463.5 / +225.5; above 1,000: 2,114.2 / +1,433.4. Over- and under-counts: 672 vs 863 (65 exact); 21.6% of predictions are within ±10% of the truth. Removing the 5 worst predictions lowers MAE from 232.80 to 166.99. MAPE is not driven by any single image (largest contribution 8 points).
 
-**The tail.** Five predictions exceed 10,000 (old prompt: 6) and account for **28.5%** of the total absolute error; without them (descriptive only: the group is defined by the model's own outputs) MAE would be 167.00 and RMSE 523.32, below YOLO's 241.87 / 737.65. Twenty predictions are 5,000 or more, as before.
+**The tail.** Five predictions exceed 10,000 (old prompt: 6) and account for **28.5%** of the total absolute error; without them (descriptive only: the group is defined by the model's own outputs) MAE would be 167.00 and RMSE 523.32, below YOLO's 223.84 / 710.56. Twenty predictions are 5,000 or more, as before.
 
 ---
 

@@ -3,7 +3,7 @@
 ## Task and data
 - **Test set:** 1,600 images from the JHU-CROWD++ test split. Ground truth per image: the people count (`total_count`, range 0–9,059, median 117.5) and a three-class crowd density (`crowd_density`: 0 = Low, 1 = Medium, 2 = High; 222 / 315 / 1,063 images = 13.9% / 19.7% / 66.4%). Both are in [`data/test_labels.csv`](../data/test_labels.csv).
 - **Majority-class baseline:** always predicting "High" gives 66.44% density accuracy.
-- **YOLO baseline:** a YOLO detector run on the same images; its count is the number of detected boxes (confidence 0.25). MAE 241.87, RMSE 737.65, MAPE 50.64%. See [`yolo/README.md`](../yolo/README.md) for a known issue with this count.
+- **YOLO baseline:** a YOLO detector run on the same images; its count is the number of detected boxes (confidence 0.25). MAE 223.84, RMSE 710.56, MAPE 48.98%. The first run was cut at 300 boxes per image; Experiment B of every model was re-run with the uncapped counts for the images whose count changed (see [`yolo/README.md`](../yolo/README.md)).
 
 ## The six conditions (per model)
 | | Experiment A | Experiment B |

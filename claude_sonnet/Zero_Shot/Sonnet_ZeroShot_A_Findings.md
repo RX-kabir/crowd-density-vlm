@@ -29,7 +29,7 @@
 
 **Correlation with ground truth:** Pearson r = **0.685**, Spearman ρ = **0.938**.
 
-**Against the YOLO baseline** (MAE 241.87, RMSE 737.65, MAPE 50.64% on the same 1600 images): Sonnet beats it on **MAPE** (45.54%) and is slightly worse on MAE (252.51) and much worse on RMSE (1626.03, 2.2×). In a paired comparison of absolute error Sonnet is closer to the truth than YOLO on **1049 images**, YOLO on 500 (51 ties; Wilcoxon p = 1×10⁻³⁵). As with Claude Haiku, the aggregates are driven by a handful of extreme over-counts (Section 5).
+**Against the YOLO baseline** (MAE 223.84, RMSE 710.56, MAPE 48.98% on the same 1600 images): Sonnet beats it on **MAPE** (45.54%) and is slightly worse on MAE (252.51) and much worse on RMSE (1626.03, 2.3×). In a paired comparison of absolute error Sonnet is closer to the truth than YOLO on **1023 images**, YOLO on 526 (51 ties; Wilcoxon p = 5×10⁻²⁶). As with Claude Haiku, the aggregates are driven by a handful of extreme over-counts (Section 5).
 
 **Against the other zero-shot Experiment A runs:**
 
@@ -107,7 +107,7 @@ Counting is excellent on small and medium crowds (MAE 1.8 for 0–10 people and 
 
 Over- and under-counts are balanced (758 over, 777 under, 65 exact); the median absolute error is **26** (Haiku 32, GPT 33) and 23.4% of predictions are within ±10% of the truth (Haiku 19.1%, GPT 24.0%). The mean signed error is +172.8 (Haiku +368.7; GPT +162.5).
 
-**The tail.** Six predictions (0.4%) exceed 10,000 (Haiku: 15; GPT: 8) and account for **31.7%** of the total absolute error; the 10 worst account for 37.8%. Excluding the six (post hoc, defined by the model's own outputs, so only a description) leaves MAE 173.03 and RMSE 547.34 — better than YOLO's 241.87 / 737.65 and close to GPT's. Removing the 5 worst predictions lowers MAE from 252.51 to 176.95. MAPE is not driven by any single image (the largest single contribution is 10 points; without it MAPE would be 44.9%).
+**The tail.** Six predictions (0.4%) exceed 10,000 (Haiku: 15; GPT: 8) and account for **31.7%** of the total absolute error; the 10 worst account for 37.8%. Excluding the six (post hoc, defined by the model's own outputs, so only a description) leaves MAE 173.03 and RMSE 547.34 — better than YOLO's 223.84 / 710.56 and close to GPT's. Removing the 5 worst predictions lowers MAE from 252.51 to 176.95. MAPE is not driven by any single image (the largest single contribution is 10 points; without it MAPE would be 44.9%).
 
 ---
 

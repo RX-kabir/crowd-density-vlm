@@ -1,0 +1,56 @@
+{
+ "haiku_5shot": {
+  "rows": 153,
+  "unparsed_count": 0,
+  "stopped_early": 0,
+  "retried": 0,
+  "check_match": 10,
+  "check_total": 20,
+  "cost_usd": 0.0155
+ },
+ "haiku_zeroshot": {
+  "rows": 153,
+  "unparsed_count": 0,
+  "stopped_early": 0,
+  "retried": 0,
+  "check_match": 3,
+  "check_total": 20,
+  "cost_usd": 0.0099
+ },
+ "haiku_densitydef": {
+  "rows": 153,
+  "unparsed_count": 0,
+  "stopped_early": 0,
+  "retried": 0,
+  "check_match": 5,
+  "check_total": 20,
+  "cost_usd": 0.0075
+ },
+ "sonnet_5shot": {
+  "rows": 153,
+  "unparsed_count": 0,
+  "stopped_early": 0,
+  "retried": 0,
+  "check_match": 6,
+  "check_total": 20,
+  "cost_usd": 0.3024
+ },
+ "sonnet_zeroshot": {
+  "rows": 153,
+  "unparsed_count": 0,
+  "stopped_early": 0,
+  "retried": 0,
+  "check_match": 7,
+  "check_total": 20,
+  "cost_usd": 0.0814
+ },
+ "sonnet_densitydef": {
+  "rows": 153,
+  "unparsed_count": 0,
+  "stopped_early": 0,
+  "retried": 0,
+  "check_match": 7,
+  "check_total": 20,
+  "cost_usd": 0.1004
+ }
+}

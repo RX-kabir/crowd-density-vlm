@@ -2,13 +2,15 @@
 
 **Scope:** Qwen2.5-VL-3B, LLaVA-Interleave-0.5B, and Gemma 3 (4B), each under 5-shot and zero-shot prompting, each with and without an auxiliary YOLO count (12 conditions total), plus the YOLO baseline. All experiments use manually-annotated, cross-verified density labels and an identical prompt text across models (adapted only for each model's required API format).
 
+> **Updated 13 December 2026 (YOLO limit fixed).** The first YOLO run was cut at 300 boxes per image. The counts are now uncapped (YOLO alone: MAE 223.84, RMSE 710.56, MAPE 48.98%), the Experiment B answers for the 133 images whose count changed were re-run and merged, and the Experiment B numbers below are the new ones.
+
 ---
 
 ## 1. Headline Result: Density "Accuracy" Is Often Not Real Discrimination
 
-The single most important pattern in this entire project, visible immediately in the density accuracy figure: **most conditions cluster tightly around the trivial "always predict High" baseline (66.44%)** — Qwen's four conditions range 57.9–67.5%, Gemma's range 64.7–69.0%. Neither model is reliably beating a classifier that never looks at the image.
+The single most important pattern in this entire project, visible immediately in the density accuracy figure: **most conditions cluster tightly around the trivial "always predict High" baseline (66.44%)** — Qwen's four conditions range 58.1–67.5%, Gemma's range 64.6–69.0%. Neither model is reliably beating a classifier that never looks at the image.
 
-**LLaVA is the exception, but not a positive one** — it falls well *below* this trivial baseline in three of its four conditions (37.8%, 12.7%, 14.6%), meaning it performs *worse* than random majority-guessing, not just unimpressively. Its zero-shot Experiment A in particular represents close to a full breakdown of visual grounding (Section 4).
+**LLaVA is the exception, but not a positive one** — it falls well *below* this trivial baseline in three of its four conditions (38.9%, 12.7%, 14.6%), meaning it performs *worse* than random majority-guessing, not just unimpressively. Its zero-shot Experiment A in particular represents close to a full breakdown of visual grounding (Section 4).
 
 **Practical implication for how these results should be reported:** density accuracy alone should never be presented without either the per-class recall breakdown or a comparison to the trivial baseline — in most conditions here, it does not represent genuine crowd-density discrimination.
 
@@ -21,7 +23,7 @@ Full results in the tables above. Two patterns hold consistently:
 - **Adding the YOLO count improves counting accuracy in every one of the 6 model/prompting-strategy combinations tested** (comparing A vs. B within each).
 - **The reliability of that improvement varies enormously** — see Section 3.
 
-Gemma achieves the lowest MAE in 3 of 4 of its own conditions and is the best-performing model overall in both zero-shot conditions (234.54 in 0-shot B, the best counting result across the entire project). Qwen's zero-shot A is the single worst result in the whole study (MAE 725.92), driven by extreme, unconstrained hallucinations with no support examples to calibrate against.
+LLaVA 0-shot B has the lowest MAE of the 12 conditions (215.82), but 95.9% of its answers are a copy of the YOLO count (YOLO alone: 223.84). Gemma is next (222.54 in 0-shot B) and has the lowest MAE in the other three settings (5-shot A, 5-shot B and zero-shot A). Qwen's zero-shot A is the single worst result in the study (MAE 725.92), driven by extreme, unconstrained hallucinations with no support examples to calibrate against.
 
 ---
 
@@ -29,11 +31,11 @@ Gemma achieves the lowest MAE in 3 of 4 of its own conditions and is the best-pe
 
 | Model | 5-shot p | 0-shot p |
 |---|---|---|
-| Qwen | 1.7×10⁻⁴⁶ | 9.1×10⁻⁴⁴ |
-| LLaVA | 4.2×10⁻⁶¹ | 7.7×10⁻²² |
-| Gemma | 0.0096 | **0.216 (not significant)** |
+| Qwen | 2.7×10⁻⁵³ | 1.4×10⁻⁴⁷ |
+| LLaVA | 6.7×10⁻⁶⁷ | 3.1×10⁻²⁷ |
+| Gemma | 1.7×10⁻⁶ | **0.028 (borderline)** |
 
-Qwen and LLaVA show overwhelming statistical significance in both prompting conditions. Gemma's 5-shot improvement is significant but far more marginal, and its **zero-shot improvement is not statistically significant at all** — the first non-significant result in this entire project. This is not a weakness in the analysis; it is explained directly and completely by Section 4.
+All six comparisons now fall under p = 0.05 on the Wilcoxon test. Qwen and LLaVA are overwhelmingly significant in both prompting conditions. Gemma's effect is far weaker: clear in 5-shot, only borderline in zero-shot (Wilcoxon p = 0.028, paired t-test p = 0.059). This is explained directly by Section 4.
 
 ---
 
@@ -43,15 +45,14 @@ The mechanism behind Section 3 is directly measurable — what fraction of each 
 
 | Model / condition | Exact YOLO echo |
 |---|---|
-| Qwen — 0-shot B | 46.2% |
-| LLaVA — 5-shot B | 62.6% |
+| Qwen — 5-shot B | 64.1% |
+| Qwen — 0-shot B | 47.1% |
+| LLaVA — 5-shot B | 63.0% |
 | LLaVA — 0-shot B | **95.8%** |
-| Gemma — 5-shot B | 1.1% |
+| Gemma — 5-shot B | 1.8% |
 | Gemma — 0-shot B | **1.3%** |
 
-*(Qwen's 5-shot B substitution rate was not part of the finalized measurement set and is omitted.)*
-
-**This single metric explains nearly everything in Sections 2 and 3.** LLaVA and Qwen show large, highly significant B-improvements because they substitute heavily — much of their "improvement" reflects deferring to a better external number, not improved visual reasoning. Gemma shows minimal substitution in *both* prompting conditions, and correspondingly shows the most marginal (5-shot) or entirely absent (zero-shot) statistical improvement. A model that barely uses the auxiliary information cannot show a reliable, systematic benefit from it — and Gemma's results are exactly consistent with that logic, both times it was tested.
+**This single metric explains nearly everything in Sections 2 and 3.** LLaVA and Qwen show large, highly significant B-improvements because they substitute heavily — much of their “improvement” reflects deferring to a better external number, not improved visual reasoning. Gemma shows minimal substitution in both prompting conditions, and correspondingly shows much weaker (5-shot) or only borderline (zero-shot) statistical evidence of improvement. A model that barely uses the auxiliary information cannot show a large, systematic benefit from it — and Gemma's results are consistent with that logic, both times it was tested.
 
 ---
 
@@ -89,7 +90,7 @@ A related, broader pattern: **the magnitude of round-number placeholder hallucin
 
 | Criterion | Best |
 |---|---|
-| Lowest counting error (any condition) | Gemma — 0-shot B: MAE 234.54 |
+| Lowest counting error (any condition) | LLaVA — 0-shot B: MAE 215.82 (a copy of YOLO 95.9% of the time) |
 | Highest density accuracy (any condition) | Gemma — 5-shot A: 69.00% |
 | Most reliable output formatting | Qwen and Gemma — ~100% across all 4 conditions |
 | Most robust to prompting-strategy removal | Gemma — smallest zero-shot degradation on both tasks |
@@ -105,7 +106,6 @@ A related, broader pattern: **the magnitude of round-number placeholder hallucin
 - `scene_type` has ~58 categories, many represented by only 1–2 images.
 - The three models differ in both scale (0.5B / 3B / 4B) and architecture; this study cannot fully separate the contribution of each.
 - LLaVA's zero-shot Experiment A counting metrics are computed on a 38.6% subset and should not be treated as fully representative (flagged throughout).
-- Substitution-rate data was not finalized for Qwen's 5-shot Experiment B and is omitted from Section 4's table.
 
 ---
 

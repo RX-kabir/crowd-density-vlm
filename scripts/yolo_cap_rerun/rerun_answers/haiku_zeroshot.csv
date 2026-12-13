@@ -1,0 +1,396 @@
+test_filename,predicted_count,predicted_density,raw_response,status,incomplete,error,in_tok,out_tok,yolo_predicted_count,is_control,same_as_before
+216,35,2,"Count: 35
+Density: 2",end_turn,,,580,450,35,True,False
+279,48,2,"Count: 48
+
+Density: 2",end_turn,,,447,340,39,True,False
+565,210,2,"Count: 210
+Density: 2",end_turn,,,447,13,153,True,False
+666,14,2,"Count: 14
+
+Density: 2",end_turn,,,485,279,2,True,False
+819,117,2,"Count: 117
+Density: 2",end_turn,,,485,166,58,True,False
+934,115,2,"Count: 115
+Density: 2",end_turn,,,390,168,21,True,False
+1635,2300,2,"Count: 2300
+Density: 2",end_turn,,,485,169,92,True,False
+1990,17,1,"Count: 17
+Density: 1",end_turn,,,485,245,0,True,False
+2011,92,2,"Count: 92
+
+Density: 2",end_turn,,,485,146,85,True,False
+2417,18,1,"Count: 18
+Density: 1",end_turn,,,485,474,12,True,True
+2470,152,2,"Count: 152
+
+Density: 2",end_turn,,,485,157,147,True,False
+2619,32,2,"Count: 32
+
+Density: 2",end_turn,,,504,584,34,True,False
+2774,290,2,"Count: 290
+
+Density: 2",end_turn,,,447,151,100,True,False
+2966,20,1,"Count: 20
+Density: 1",end_turn,,,485,229,4,True,False
+3281,4200,2,"Count: 4200
+
+Density: 2",end_turn,,,504,244,5,True,False
+3338,7,1,"Count: 7
+Density: 1",end_turn,,,447,401,4,True,False
+3357,4,0,"Count: 4
+Density: 0",end_turn,,,466,249,2,True,True
+3790,245,2,"Count: 245
+
+Density: 2",end_turn,,,485,141,220,True,False
+4080,11,1,"Count: 11
+Density: 1",end_turn,,,447,377,11,True,True
+4268,13,1,"Count: 13
+Density: 1",end_turn,,,447,665,11,True,False
+152,1350,2,"Count: 1350
+
+Density: 2",end_turn,,,428,176,564,False,
+176,650,2,"Count: 650
+Density: 2",end_turn,,,485,174,381,False,
+178,335,2,"Count: 335
+
+Density: 2",end_turn,,,447,147,320,False,
+186,318,2,"Count: 318
+
+Density: 2",end_turn,,,504,125,313,False,
+211,447,2,"Count: 447
+Density: 2",end_turn,,,447,154,431,False,
+259,410,2,"Count: 410
+
+Density: 2",end_turn,,,485,115,410,False,
+273,920,2,"Count: 920
+
+Density: 2",end_turn,,,447,221,348,False,
+356,562,2,"Count: 562
+
+Density: 2",end_turn,,,428,117,562,False,
+374,909,2,"Count: 909
+
+Density: 2",end_turn,,,485,137,909,False,
+403,487,2,"Count: 487
+
+Density: 2",end_turn,,,504,128,490,False,
+479,378,2,"Count: 378
+
+Density: 2",end_turn,,,485,161,329,False,
+571,350,2,"Count: 350
+
+Density: 2",end_turn,,,466,217,350,False,
+588,1200,2,"Count: 1200
+Density: 2",end_turn,,,504,14,589,False,
+591,1420,2,"Count: 1420
+Density: 2",end_turn,,,485,184,525,False,
+608,1200,2,"Count: 1200
+Density: 2",end_turn,,,485,14,721,False,
+658,448,2,"Count: 448
+
+Density: 2",end_turn,,,485,144,450,False,
+660,512,2,"Count: 512
+Density: 2",end_turn,,,485,13,486,False,
+690,528,2,"Count: 528
+
+Density: 2",end_turn,,,447,166,528,False,
+693,2300,2,"Count: 2300
+Density: 2",end_turn,,,448,263,1109,False,
+759,490,2,"Count: 490
+Density: 2",end_turn,,,504,152,476,False,
+768,2500,2,"Count: 2500
+
+Density: 2",end_turn,,,504,230,897,False,
+832,410,2,"Count: 410
+
+Density: 2",end_turn,,,485,125,382,False,
+837,610,2,"Count: 610
+Density: 2",end_turn,,,390,13,582,False,
+928,317,2,"Count: 317
+
+Density: 2",end_turn,,,447,159,317,False,
+952,438,2,"Count: 438
+Density: 2",end_turn,,,466,210,426,False,
+991,410,2,"Count: 410
+Density: 2",end_turn,,,485,142,343,False,
+1013,437,2,"Count: 437
+
+Density: 2",end_turn,,,485,130,437,False,
+1049,1250,2,"Count: 1250
+
+Density: 2",end_turn,,,467,125,1215,False,
+1058,780,2,"Count: 780
+
+Density: 2",end_turn,,,485,228,320,False,
+1068,380,2,"Count: 380
+Density: 2",end_turn,,,466,13,365,False,
+1077,2500,2,"Count: 2500
+
+Density: 2",end_turn,,,485,151,450,False,
+1080,315,2,"Count: 315
+Density: 2",end_turn,,,447,103,307,False,
+1112,380,2,"Count: 380
+
+Density: 2",end_turn,,,409,158,328,False,
+1195,2350,2,"Count: 2350
+Density: 2",end_turn,,,448,178,1246,False,
+1259,4200,2,"Count: 4200
+
+Density: 2",end_turn,,,485,191,334,False,
+1284,2400,2,"Count: 2400
+
+Density: 2",end_turn,,,428,229,654,False,
+1421,1600,2,"Count: 1600
+Density: 2",end_turn,,,485,176,529,False,
+1507,573,2,"Count: 573
+Density: 2",end_turn,,,447,13,573,False,
+1559,318,2,"Count: 318
+Density: 2",end_turn,,,447,106,323,False,
+1565,364,2,"Count: 364
+
+Density: 2",end_turn,,,447,134,364,False,
+1625,512,2,"Count: 512
+
+Density: 2",end_turn,,,466,205,438,False,
+1720,937,2,"Count: 937
+
+Density: 2",end_turn,,,504,156,937,False,
+1779,585,2,"Count: 585
+
+Density: 2",end_turn,,,485,137,570,False,
+1795,2500,2,"Count: 2500
+
+Density: 2",end_turn,,,504,176,950,False,
+1818,527,2,"Count: 527
+
+Density: 2",end_turn,,,447,230,379,False,
+1828,340,2,"Count: 340
+Density: 2",end_turn,,,447,13,329,False,
+1903,1150,2,"Count: 1150
+Density: 2",end_turn,,,485,158,771,False,
+1904,470,2,"Count: 470
+Density: 2",end_turn,,,428,117,464,False,
+1907,835,2,"Count: 835
+
+Density: 2",end_turn,,,485,186,835,False,
+1911,70,1,"Count: 70
+
+Density: 1",end_turn,,,466,388,453,False,
+1914,1150,2,"Count: 1150
+Density: 2",end_turn,,,485,14,682,False,
+1923,388,2,"Count: 388
+
+Density: 2",end_turn,,,504,103,395,False,
+1927,1850,2,"Count: 1850
+Density: 2",end_turn,,,447,159,533,False,
+1952,1350,2,"Count: 1350
+
+Density: 2",end_turn,,,466,167,451,False,
+1996,780,2,"Count: 780
+Density: 2",end_turn,,,485,138,410,False,
+2032,745,2,"Count: 745
+Density: 2",end_turn,,,352,166,680,False,
+2056,1003,2,"Count: 1003
+Density: 2",end_turn,,,447,158,984,False,
+2100,594,2,"Count: 594
+Density: 2",end_turn,,,485,13,594,False,
+2154,634,2,"Count: 634
+
+Density: 2",end_turn,,,485,159,620,False,
+2226,315,2,"Count: 315
+
+Density: 2",end_turn,,,428,168,308,False,
+2236,1100,2,"Count: 1100
+
+Density: 2",end_turn,,,485,281,570,False,
+2272,540,2,"Count: 540
+
+Density: 2",end_turn,,,352,182,386,False,
+2309,312,2,"Count: 312
+Density: 2",end_turn,,,504,13,317,False,
+2322,1200,2,"Count: 1200
+
+Density: 2",end_turn,,,371,197,384,False,
+2329,450,2,"Count: 450
+
+Density: 2",end_turn,,,428,194,365,False,
+2340,742,2,"Count: 742
+
+Density: 2",end_turn,,,466,146,768,False,
+2358,318,2,"Count: 318
+Density: 2",end_turn,,,352,13,312,False,
+2363,335,2,"Count: 335
+Density: 2",end_turn,,,485,13,328,False,
+2518,420,2,"Count: 420
+Density: 2",end_turn,,,504,117,409,False,
+2542,3200,2,"Count: 3200
+
+Density: 2",end_turn,,,485,180,853,False,
+2592,2150,2,"Count: 2150
+
+Density: 2",end_turn,,,428,200,318,False,
+2714,1900,2,"Count: 1900
+
+Density: 2",end_turn,,,504,173,649,False,
+2722,1150,2,"Count: 1150
+
+Density: 2",end_turn,,,504,205,877,False,
+2728,856,2,"Count: 856
+
+Density: 2",end_turn,,,485,220,377,False,
+2779,620,2,"Count: 620
+
+Density: 2",end_turn,,,504,165,417,False,
+2790,598,2,"Count: 598
+
+Density: 2",end_turn,,,428,133,593,False,
+2802,330,2,"Count: 330
+
+Density: 2",end_turn,,,485,122,317,False,
+2892,912,2,"Count: 912
+
+Density: 2",end_turn,,,409,125,315,False,
+2921,650,2,"Count: 650
+
+Density: 2",end_turn,,,485,192,408,False,
+2925,1100,2,"Count: 1100
+Density: 2",end_turn,,,504,187,488,False,
+2927,402,2,"Count: 402
+
+Density: 2",end_turn,,,428,340,589,False,
+2931,1210,2,"Count: 1210
+
+Density: 2",end_turn,,,505,270,1156,False,
+2954,362,2,"Count: 362
+Density: 2",end_turn,,,504,13,354,False,
+2963,395,2,"Count: 395
+
+Density: 2",end_turn,,,485,152,388,False,
+3034,698,2,"Count: 698
+
+Density: 2",end_turn,,,428,137,705,False,
+3128,410,2,"Count: 410
+
+Density: 2",end_turn,,,466,180,352,False,
+3135,326,2,"Count: 326
+Density: 2",end_turn,,,333,187,326,False,
+3187,1400,2,"Count: 1400
+Density: 2",end_turn,,,485,175,323,False,
+3275,387,2,"Count: 387
+Density: 2",end_turn,,,447,13,391,False,
+3342,578,2,"Count: 578
+
+Density: 2",end_turn,,,352,270,557,False,
+3363,487,2,"Count: 487
+Density: 2",end_turn,,,466,268,498,False,
+3396,336,2,"Count: 336
+
+Density: 2",end_turn,,,447,135,321,False,
+3450,1100,2,"Count: 1100
+
+Density: 2",end_turn,,,485,190,304,False,
+3477,412,2,"Count: 412
+Density: 2",end_turn,,,466,13,337,False,
+3529,780,2,"Count: 780
+
+Density: 2",end_turn,,,485,265,347,False,
+3534,312,2,"Count: 312
+
+Density: 2",end_turn,,,447,180,301,False,
+3539,2600,2,"Count: 2600
+Density: 2",end_turn,,,447,122,831,False,
+3544,372,2,"Count: 372
+
+Density: 2",end_turn,,,447,129,375,False,
+3552,950,2,"Count: 950
+
+Density: 2",end_turn,,,466,199,407,False,
+3555,452,2,"Count: 452
+Density: 2",end_turn,,,447,13,448,False,
+3560,812,2,"Count: 812
+
+Density: 2",end_turn,,,485,309,829,False,
+3617,412,2,"Count: 412
+Density: 2",end_turn,,,504,13,325,False,
+3631,1450,2,"Count: 1450
+
+Density: 2",end_turn,,,466,229,426,False,
+3644,1027,2,"Count: 1027
+
+Density: 2",end_turn,,,504,233,518,False,
+3652,1850,2,"Count: 1850
+
+Density: 2",end_turn,,,485,213,645,False,
+3654,378,2,"Count: 378
+
+Density: 2",end_turn,,,485,184,326,False,
+3658,3812,2,"Count: 3812
+Density: 2",end_turn,,,448,213,1074,False,
+3671,438,2,"Count: 438
+Density: 2",end_turn,,,409,13,442,False,
+3726,1150,2,"Count: 1150
+
+Density: 2",end_turn,,,485,173,361,False,
+3734,556,2,"Count: 556
+Density: 2",end_turn,,,485,13,556,False,
+3758,441,2,"Count: 441
+
+Density: 2",end_turn,,,485,167,444,False,
+3775,335,2,"Count: 335
+
+Density: 2",end_turn,,,447,127,320,False,
+3783,420,2,"Count: 420
+Density: 2",end_turn,,,485,160,386,False,
+3910,368,2,"Count: 368
+
+Density: 2",end_turn,,,390,205,342,False,
+3925,436,2,"Count: 436
+
+Density: 2",end_turn,,,504,125,436,False,
+3930,488,2,"Count: 488
+
+Density: 2",end_turn,,,485,174,493,False,
+3969,428,2,"Count: 428
+
+Density: 2",end_turn,,,447,156,354,False,
+4046,412,2,"Count: 412
+Density: 2",end_turn,,,504,13,375,False,
+4048,607,2,"Count: 607
+
+Density: 2",end_turn,,,447,163,607,False,
+4092,362,2,"Count: 362
+
+Density: 2",end_turn,,,447,168,337,False,
+4119,1057,2,"Count: 1057
+Density: 2",end_turn,,,562,14,1057,False,
+4126,912,2,"Count: 912
+
+Density: 2",end_turn,,,485,179,746,False,
+4127,1350,2,"Count: 1350
+
+Density: 2",end_turn,,,485,250,949,False,
+4141,640,2,"Count: 640
+Density: 2",end_turn,,,485,294,560,False,
+4193,325,2,"Count: 325
+Density: 2",end_turn,,,485,158,309,False,
+4202,318,2,"Count: 318
+
+Density: 2",end_turn,,,447,140,301,False,
+4211,312,2,"Count: 312
+Density: 2",end_turn,,,447,13,301,False,
+4227,812,2,"Count: 812
+Density: 2",end_turn,,,485,13,818,False,
+4296,372,2,"Count: 372
+Density: 2",end_turn,,,485,13,369,False,
+4322,2400,2,"Count: 2400
+
+Density: 2",end_turn,,,485,188,450,False,
+4327,1378,2,"Count: 1378
+
+Density: 2",end_turn,,,486,151,1378,False,
+4328,1247,2,"Count: 1247
+Density: 2",end_turn,,,352,180,350,False,
+4336,487,2,"Count: 487
+
+Density: 2",end_turn,,,428,241,331,False,

@@ -11,6 +11,9 @@ Metrics (same definitions as in the notebooks):
 Where a model has no *_evaluated.csv for a condition, the raw result CSV is merged with the ground
 truth taken from another evaluated file (all experiments use the same 1600 test images).
 
+YOLO counts: the first YOLO run was cut at 300 boxes per image. Experiment B of all seven models was re-run
+for the images whose count changed. A model listed in CAPPED_B was not, and its B rows are marked.
+
 Usage:  python scripts/summarize_results.py        (run from anywhere; needs pandas, numpy, scikit-learn)
 """
 from pathlib import Path
@@ -32,6 +35,7 @@ MODELS = {            # display name -> folder (file prefix = folder name unless
     "Gemini 3.8 Flash": "gemini",        # picked up automatically once its CSVs exist
 }
 PREFIX = {"claude_haiku": "haiku", "claude_sonnet": "sonnet"}
+CAPPED_B = {"gemini"}  # Experiment B not re-run: saw counts cut at 300
 CONDITIONS = [        # (label, folder candidates, A file, B file)
     ("5-shot", ["Five_Shot"], "{m}_experiment_{x}", "{m}_experiment_{x}"),
     ("Zero-shot", ["Zero_Shot", "Zero_shot"], "{m}_experiment_{x}_zeroshot", None),
@@ -93,17 +97,21 @@ def main():
                 if not evaluated:
                     df = df.merge(gt, on="test_filename", how="left")
                 rows.append(dict(model=model_name, condition=cond_label, experiment=exp,
-                                 yolo_count_in_prompt="yes" if exp == "B" else "no",
+                                 yolo_count_in_prompt="no" if exp == "A" else
+                                 ("capped at 300" if model_dir in CAPPED_B else "uncapped"),
                                  source=str(path.relative_to(ROOT)).replace("\\", "/"),
                                  from_raw_csv=not evaluated, **metrics(df)))
     out = pd.DataFrame(rows)
 
-    # YOLO baseline (the count shown to the model in every Experiment B)
-    yolo = pd.read_csv(ROOT / "yolo" / "yolo_predictions.csv").rename(columns={"image_id": "test_filename"})
-    y = yolo.merge(gt, on="test_filename")
-    e = y.predicted_count - y.total_count
-    yolo_row = dict(MAE=e.abs().mean(), RMSE=float(np.sqrt((e ** 2).mean())),
-                    MAPE_pct=(e.abs()[y.total_count > 0] / y.total_count[y.total_count > 0]).mean() * 100)
+    # YOLO baseline: the uncapped counts, and the capped ones some Experiment B runs were shown
+    yolo_rows = []
+    for label, name in (("YOLO baseline (count only)", "yolo_predictions.csv"),
+                        ("YOLO counts cut at 300 (first run, before the fix)", "yolo_predictions_capped300.csv")):
+        yolo = pd.read_csv(ROOT / "yolo" / name).rename(columns={"image_id": "test_filename"})
+        y = yolo.merge(gt, on="test_filename")
+        e = y.predicted_count - y.total_count
+        yolo_rows.append((label, e.abs().mean(), float(np.sqrt((e ** 2).mean())),
+                          (e.abs()[y.total_count > 0] / y.total_count[y.total_count > 0]).mean() * 100))
 
     dest = ROOT / "Final_Comparison"
     dest.mkdir(exist_ok=True)
@@ -112,10 +120,14 @@ def main():
     lines = ["| Model | Condition | Exp. | MAE | RMSE | MAPE % | Density acc. % | Density F1 % | Valid counts |",
              "|---|---|---|---|---|---|---|---|---|"]
     for _, r in out.iterrows():
-        lines.append(f"| {r.model} | {r.condition} | {r.experiment} | {r.MAE:.2f} | {r.RMSE:.2f} | {r.MAPE_pct:.2f} | "
+        exp = r.experiment + (" †" if r.yolo_count_in_prompt == "capped at 300" else "")
+        lines.append(f"| {r.model} | {r.condition} | {exp} | {r.MAE:.2f} | {r.RMSE:.2f} | {r.MAPE_pct:.2f} | "
                      f"{r.density_accuracy_pct:.2f} | {r.density_f1_pct:.2f} | {int(r.n_valid_counts)} |")
-    lines.append(f"| *YOLO baseline (count only)* | — | — | {yolo_row['MAE']:.2f} | {yolo_row['RMSE']:.2f} | "
-                 f"{yolo_row['MAPE_pct']:.2f} | — | — | 1600 |")
+    for label, mae, rmse, mape in yolo_rows:
+        lines.append(f"| *{label}* | — | — | {mae:.2f} | {rmse:.2f} | {mape:.2f} | — | — | 1600 |")
+    if (out.yolo_count_in_prompt == "capped at 300").any():
+        lines.append("")
+        lines.append("† These Experiment B runs were not repeated after the YOLO limit was fixed: the model saw counts cut at 300.")
     (dest / "all_conditions_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     print("\nrows from raw csv (no *_evaluated.csv present):")

@@ -29,7 +29,7 @@
 
 **Correlation with ground truth:** Pearson r = **0.580**, Spearman ρ = **0.899**.
 
-**Against the YOLO baseline** (MAE 241.87, RMSE 737.65, MAPE 50.64% on the same 1600 images): Claude is worse on all three aggregate metrics — and RMSE by a factor of 4.6. Yet in a paired comparison of absolute error Claude is closer to the truth than YOLO on **960 images**, YOLO on 586 (54 ties; Wilcoxon p = 1×10⁻¹³). The aggregates are therefore driven by a small number of extreme over-counts (Section 6), not by typical performance.
+**Against the YOLO baseline** (MAE 223.84, RMSE 710.56, MAPE 48.98% on the same 1600 images): Claude is worse on all three aggregate metrics — and RMSE by a factor of 4.8. Yet in a paired comparison of absolute error Claude is closer to the truth than YOLO on **938 images**, YOLO on 609 (53 ties; Wilcoxon p = 1×10⁻⁸). The aggregates are therefore driven by a small number of extreme over-counts (Section 6), not by typical performance.
 
 **Against the other zero-shot Experiment A runs:**
 
@@ -106,7 +106,7 @@ Counting is very good on small crowds (MAE 1.7 under 10 people against GPT's 14.
 
 Over-counts and under-counts are nearly balanced (796 over, 749 under, 55 exact), the median absolute error is **32** (GPT: 33) and 19.1% of predictions fall within ±10% of the truth. The mean (MAE 482.64) is far above the median because of the tail: removing the 5 worst predictions lowers MAE from 482.64 to 326.77, and the 10 worst account for **47.1%** of the total absolute error.
 
-**The tail in numbers.** 15 predictions (0.9%) exceed 10,000 (GPT: 8, maximum 19,847; Claude's maximum: 87,412). Together they contribute **55.6%** of the total absolute error. Excluding them (post hoc, defined by the model's own outputs, so only a description) leaves MAE 216.23 and RMSE 704.16 — comparable to YOLO's 241.87 / 737.65 and to GPT's figures. Thirteen predictions are more than ten times the truth. A single Medium-density image (3281, true 2,397, predicted 50,000) alone contributes about 151 of the 204 MAE of the Medium stratum and essentially all of its RMSE.
+**The tail in numbers.** 15 predictions (0.9%) exceed 10,000 (GPT: 8, maximum 19,847; Claude's maximum: 87,412). Together they contribute **55.6%** of the total absolute error. Excluding them (post hoc, defined by the model's own outputs, so only a description) leaves MAE 216.23 and RMSE 704.16 — comparable to YOLO's 223.84 / 710.56 and to GPT's figures. Thirteen predictions are more than ten times the truth. A single Medium-density image (3281, true 2,397, predicted 50,000) alone contributes about 151 of the 204 MAE of the Medium stratum and essentially all of its RMSE.
 
 ---
 

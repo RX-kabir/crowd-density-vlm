@@ -7,7 +7,7 @@ This repository benchmarks vision-language models (VLMs) on two tasks over the *
 1. **Crowd counting** — predict the exact number of people (metrics: MAE, RMSE, MAPE).
 2. **Crowd-density classification** — predict Low / Medium / High (0 / 1 / 2) (metrics: accuracy, weighted precision / recall / F1).
 
-Every model is tested under the same six conditions (3 prompting strategies × with / without an auxiliary YOLO count), against a YOLO-only counting baseline. **Fine-tuned Gemma 3 4B and Gemma 4 12B** (LoRA) and a vision-only ConvNeXt control for density classification are in [`finetune/`](finetune/README.md). Planned next: Gemini and the cross-model report update (see [docs/ROADMAP.md](docs/ROADMAP.md)).
+Every model is tested under the same six conditions (3 prompting strategies × with / without an auxiliary YOLO count), against a YOLO-only counting baseline. **Fine-tuned Gemma 3 4B and Gemma 4 12B** (LoRA) and a vision-only ConvNeXt control for density classification are in [`finetune/`](finetune/README.md). The experimental work is finished. **Everything we did and found, model by model, is in [docs/ALL_FINDINGS.md](docs/ALL_FINDINGS.md)**; remaining write-up tasks are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ---
 
@@ -28,7 +28,6 @@ Every model is tested under the same six conditions (3 prompting strategies × w
 | Claude Haiku 5.5 | closed, Anthropic Message Batches API, medium effort (non-deterministic) | notebooks in `claude_haiku/`; all six conditions done (5-shot, zero-shot, zero-shot + density definition, each A and B) |
 | Claude Sonnet 5.5 | closed, Anthropic Message Batches API, medium effort (non-deterministic) | notebooks in `claude_sonnet/`; all six conditions done (5-shot, zero-shot, zero-shot + density definition, each A and B) |
 | Gemma 4 12B | open weights, bf16 inference with vLLM on a RunPod A100; greedy direct-answer evaluation on all 1,600 images (comparable with the other models; rows in the table below) plus chain-of-thought (2,048-token reasoning budget, sampled decoding, reasoning text saved in the CSV) on a fixed random subset of 400 images, reported separately | notebooks, results and findings in `gemma4/` and `gemma4_runpod/`; all six conditions done in both modes |
-| Gemini 3.8 Flash | closed, via OpenRouter (ordinary calls; no batch discount), medium reasoning effort (non-deterministic) | notebooks in `gemini/` (direct and chain-of-thought versions of every notebook, tested offline); not yet run |
 | Fine-tuned Gemma 3 4B and Gemma 4 12B (LoRA) and a ConvNeXt control | density classification only (image in, Low / Medium / High out; no counts, no YOLO); trained on 454 or 1,817 images from the official train set, scored once on the 1,600 test images | done. Test accuracy with 25% / all of the training data (three seeds each): Gemma 4 12B 83.2% / 83.8%, Gemma 3 4B 81.5% / 82.5%; ConvNeXt-tiny (all data) 81.9%, best prompted model 78.9% ([`finetune/comparison/Test_Results.md`](finetune/comparison/Test_Results.md)) |
 
 The exact prompt text of each condition is in [`prompts/`](prompts/). Full protocol: [docs/experiment_design.md](docs/experiment_design.md).
@@ -39,58 +38,61 @@ The exact prompt text of each condition is in [`prompts/`](prompts/). Full proto
 
 All numbers are recomputed from the saved CSVs by [`scripts/summarize_results.py`](scripts/summarize_results.py) (table also in [`Final_Comparison/all_conditions_summary.csv`](Final_Comparison/all_conditions_summary.csv)). Lower is better for MAE / RMSE / MAPE; higher is better for density metrics. "Valid counts" is the number of the 1,600 responses with a parseable count.
 
+> **Updated 14 December 2026 (YOLO limit fixed).** The first YOLO run was cut at 300 boxes per image. The counts are now uncapped, and the Experiment B answers of the four open models (Qwen, LLaVA, Gemma 3, Gemma 4) and of the three closed models (GPT-6.1 Terra, Claude Haiku 5.5, Claude Sonnet 5.5) were re-run for the 133 images whose count changed and merged with the rest.
+
 | Model | Condition | Exp. | MAE | RMSE | MAPE % | Density acc. % | Density F1 % | Valid counts |
 |---|---|---|---|---|---|---|---|---|
 | Qwen2.5-VL-3B | 5-shot | A | 404.15 | 1203.67 | 329.41 | 67.50 | 63.25 | 1600 |
-| Qwen2.5-VL-3B | 5-shot | B | 259.16 | 884.06 | 133.52 | 57.94 | 58.73 | 1600 |
+| Qwen2.5-VL-3B | 5-shot | B | 243.58 | 868.52 | 131.96 | 58.13 | 58.85 | 1600 |
 | Qwen2.5-VL-3B | Zero-shot | A | 725.92 | 2469.95 | 194.24 | 66.75 | 54.85 | 1600 |
-| Qwen2.5-VL-3B | Zero-shot | B | 262.36 | 922.89 | 67.82 | 65.81 | 55.71 | 1600 |
+| Qwen2.5-VL-3B | Zero-shot | B | 248.52 | 906.20 | 66.58 | 65.81 | 55.71 | 1600 |
 | Qwen2.5-VL-3B | Zero-shot + density definition | A | 694.18 | 2692.04 | 174.09 | 68.00 | 58.02 | 1600 |
-| Qwen2.5-VL-3B | Zero-shot + density definition | B | 258.27 | 909.44 | 66.70 | 66.69 | 58.40 | 1600 |
+| Qwen2.5-VL-3B | Zero-shot + density definition | B | 241.81 | 889.40 | 65.16 | 66.69 | 58.40 | 1600 |
 | LLaVA-Interleave-0.5B | 5-shot | A | 503.34 | 1184.49 | 1013.03 | 47.96 | 49.51 | 1577 |
-| LLaVA-Interleave-0.5B | 5-shot | B | 321.11 | 784.55 | 524.81 | 37.75 | 41.40 | 1597 |
+| LLaVA-Interleave-0.5B | 5-shot | B | 307.23 | 768.82 | 523.31 | 38.94 | 42.57 | 1597 |
 | LLaVA-Interleave-0.5B | Zero-shot | A | 380.67 | 683.61 | 216.31 | 12.71 | 2.90 | 617 |
-| LLaVA-Interleave-0.5B | Zero-shot | B | 233.86 | 679.08 | 53.29 | 14.56 | 4.65 | 1599 |
+| LLaVA-Interleave-0.5B | Zero-shot | B | 215.82 | 649.53 | 51.63 | 14.56 | 4.65 | 1599 |
 | LLaVA-Interleave-0.5B | Zero-shot + density definition | A | 411.84 | 747.17 | 269.81 | 14.52 | 3.68 | 361 |
-| LLaVA-Interleave-0.5B | Zero-shot + density definition | B | 235.07 | 680.04 | 55.71 | 14.20 | 4.01 | 1598 |
+| LLaVA-Interleave-0.5B | Zero-shot + density definition | B | 217.02 | 650.52 | 54.05 | 14.21 | 4.02 | 1598 |
 | Gemma 3 (4B) | 5-shot | A | 264.87 | 950.48 | 104.21 | 69.00 | 67.15 | 1600 |
-| Gemma 3 (4B) | 5-shot | B | 240.83 | 881.38 | 89.76 | 66.44 | 62.25 | 1600 |
+| Gemma 3 (4B) | 5-shot | B | 228.92 | 868.59 | 88.51 | 66.56 | 62.34 | 1600 |
 | Gemma 3 (4B) | Zero-shot | A | 332.24 | 2687.40 | 61.82 | 64.69 | 63.17 | 1599 |
-| Gemma 3 (4B) | Zero-shot | B | 234.54 | 882.49 | 56.67 | 64.69 | 63.28 | 1600 |
+| Gemma 3 (4B) | Zero-shot | B | 222.54 | 867.36 | 55.78 | 64.62 | 63.23 | 1600 |
 | Gemma 3 (4B) | Zero-shot + density definition | A | 326.50 | 2397.06 | 66.12 | 42.50 | 42.85 | 1599 |
-| Gemma 3 (4B) | Zero-shot + density definition | B | 245.46 | 926.05 | 58.98 | 37.44 | 36.35 | 1600 |
+| Gemma 3 (4B) | Zero-shot + density definition | B | 232.01 | 910.75 | 57.87 | 37.31 | 36.19 | 1600 |
 | GPT-6.1 Terra | 5-shot | A | 140.21 | 599.80 | 50.17 | 77.81 | 77.25 | 1600 |
-| GPT-6.1 Terra | 5-shot | B | 138.11 | 494.14 | 29.97 | 77.81 | 77.52 | 1600 |
+| GPT-6.1 Terra | 5-shot | B | 140.53 | 508.04 | 29.74 | 77.81 | 77.52 | 1600 |
 | GPT-6.1 Terra | Zero-shot | A | 198.45 | 773.75 | 54.86 | 75.19 | 71.00 | 1600 |
-| GPT-6.1 Terra | Zero-shot | B | 133.87 | 490.77 | 45.64 | 76.25 | 72.77 | 1600 |
+| GPT-6.1 Terra | Zero-shot | B | 134.84 | 494.32 | 45.43 | 76.25 | 72.77 | 1600 |
 | GPT-6.1 Terra | Zero-shot + density definition | A | 169.95 | 607.96 | 55.27 | 78.88 | 76.68 | 1600 |
-| GPT-6.1 Terra | Zero-shot + density definition | B | 137.52 | 558.98 | 36.19 | 79.69 | 77.73 | 1600 |
+| GPT-6.1 Terra | Zero-shot + density definition | B | 139.23 | 560.31 | 36.13 | 79.62 | 77.68 | 1600 |
 | Claude Haiku 5.5 | 5-shot | A | 341.74 | 2024.21 | 91.64 | 74.69 | 73.41 | 1600 |
-| Claude Haiku 5.5 | 5-shot | B | 220.92 | 1100.55 | 44.26 | 71.31 | 72.41 | 1600 |
+| Claude Haiku 5.5 | 5-shot | B | 210.94 | 1096.75 | 42.73 | 71.38 | 72.46 | 1600 |
 | Claude Haiku 5.5 | Zero-shot | A | 482.64 | 3396.90 | 69.81 | 71.62 | 67.09 | 1600 |
-| Claude Haiku 5.5 | Zero-shot | B | 237.11 | 1384.49 | 43.01 | 70.31 | 65.97 | 1600 |
+| Claude Haiku 5.5 | Zero-shot | B | 220.62 | 1367.09 | 41.26 | 70.31 | 65.97 | 1600 |
 | Claude Haiku 5.5 | Zero-shot + density definition | A | 278.39 | 1845.96 | 49.19 | 76.38 | 74.62 | 1600 |
-| Claude Haiku 5.5 | Zero-shot + density definition | B | 207.00 | 1164.75 | 37.58 | 75.38 | 74.50 | 1600 |
+| Claude Haiku 5.5 | Zero-shot + density definition | B | 206.24 | 1169.95 | 36.75 | 75.44 | 74.55 | 1600 |
 | Claude Sonnet 5.5 | 5-shot | A | 149.97 | 465.97 | 62.15 | 77.94 | 78.48 | 1600 |
-| Claude Sonnet 5.5 | 5-shot | B | 141.44 | 458.14 | 65.76 | 77.44 | 78.05 | 1600 |
+| Claude Sonnet 5.5 | 5-shot | B | 138.37 | 458.33 | 65.30 | 77.44 | 78.05 | 1600 |
 | Claude Sonnet 5.5 | Zero-shot | A | 252.51 | 1626.03 | 45.54 | 77.81 | 78.22 | 1600 |
-| Claude Sonnet 5.5 | Zero-shot | B | 207.56 | 1237.58 | 36.73 | 76.50 | 77.31 | 1600 |
+| Claude Sonnet 5.5 | Zero-shot | B | 198.70 | 1232.68 | 35.97 | 76.56 | 77.36 | 1600 |
 | Claude Sonnet 5.5 | Zero-shot + density definition | A | 232.80 | 1551.74 | 41.69 | 78.12 | 79.28 | 1600 |
-| Claude Sonnet 5.5 | Zero-shot + density definition | B | 182.59 | 970.49 | 34.87 | 77.81 | 79.23 | 1600 |
+| Claude Sonnet 5.5 | Zero-shot + density definition | B | 172.88 | 958.47 | 33.97 | 77.88 | 79.29 | 1600 |
 | Gemma 4 12B | 5-shot | A | 166.92 | 612.04 | 67.40 | 76.50 | 77.74 | 1600 |
-| Gemma 4 12B | 5-shot | B | 240.44 | 1209.14 | 60.93 | 73.69 | 75.42 | 1600 |
+| Gemma 4 12B | 5-shot | B | 229.29 | 1202.91 | 59.68 | 73.69 | 75.42 | 1600 |
 | Gemma 4 12B | Zero-shot | A | 142.88 | 503.84 | 46.26 | 73.50 | 69.07 | 1600 |
-| Gemma 4 12B | Zero-shot | B | 185.20 | 831.80 | 47.44 | 72.81 | 67.95 | 1600 |
+| Gemma 4 12B | Zero-shot | B | 181.89 | 813.38 | 46.71 | 72.81 | 67.95 | 1600 |
 | Gemma 4 12B | Zero-shot + density definition | A | 144.78 | 512.73 | 38.26 | 78.56 | 77.04 | 1600 |
-| Gemma 4 12B | Zero-shot + density definition | B | 178.38 | 746.53 | 46.40 | 78.19 | 76.49 | 1600 |
-| *YOLO baseline (count only)* | — | — | 241.87 | 737.65 | 50.64 | — | — | 1600 |
+| Gemma 4 12B | Zero-shot + density definition | B | 174.79 | 746.20 | 45.78 | 78.19 | 76.49 | 1600 |
+| *YOLO baseline (count only)* | — | — | 223.84 | 710.56 | 48.98 | — | — | 1600 |
+| *YOLO counts cut at 300 (first run, replaced)* | — | — | 241.87 | 737.65 | 50.64 | — | — | 1600 |
 
 Short reading of the table (details in the findings documents below):
 
-- **GPT-6.1 Terra has the lowest MAE and MAPE and the highest density accuracy in every one of the six conditions** (RMSE too, except zero-shot A, where LLaVA's 617 valid counts give a lower RMSE). But it differs from the open models in scale, architecture, serving *and* reasoning, so the gap cannot be attributed to one factor; it is also non-deterministic and was run once per condition.
-- **The YOLO count's value depends on the model and the prompt.** For GPT it cuts MAE by 32.5% in zero-shot but only 1.5% with five labelled examples. Models use it differently: LLaVA and Qwen largely copy it, Gemma barely uses it, GPT treats it as a floor and revises upward.
+- **GPT-6.1 Terra has the lowest MAE of any condition (134.84, zero-shot B) and the highest prompted density accuracy (79.62%, density definition B)**, but it does not win everywhere: it leads accuracy in three of the six conditions (Claude Sonnet in the other three) and MAE in three (Gemma 4 12B in two, Claude Sonnet in 5-shot B). It differs from the open models in scale, architecture, serving *and* reasoning, so gaps cannot be attributed to one factor; it is also non-deterministic and was run once per condition.
+- **The YOLO count's value depends on the model and the prompt.** For GPT it cuts MAE by 32.1% in zero-shot but not at all with five labelled examples. Models use it differently: LLaVA and Qwen largely copy it, Gemma barely uses it, GPT treats it as a floor and revises upward.
 - **A written density definition is not a free win:** a small gain for Qwen, a moderate gain for GPT, a reliability backfire for LLaVA and a severe accuracy drop for Gemma (64.69% → 42.50%).
-- **Gemma 4 12B (open, 12B) is competitive with the closed models.** Zero-shot and density-definition Experiment A give the lowest count error of any model except GPT 5-shot (MAE 142.88 and 144.78), and the density definition lifts its accuracy by 5.1 points (73.50% → 78.56%, the largest gain of any model; the same wording cost Gemma 3 22 points). The YOLO count did **not** help it (it hurts in all three conditions), and in 5-shot B it copies YOLO's 300-person cap on big crowds. Chain of thought (400-image subset, reported separately in [`gemma4/Chain_of_Thought/`](gemma4/Chain_of_Thought/Gemma4_ChainOfThought_Findings.md) and its [reasoning patterns](gemma4/Chain_of_Thought/Gemma4_ReasoningPatterns.md) and [with vs without the YOLO count](gemma4/Chain_of_Thought/Gemma4_CoT_YOLO_Count_Effect.md)) improves density accuracy only where no class definition is given (+2.5 to +9.5 points), adds nothing when the definition is present, and makes counts worse at about 150 times the generated tokens.
+- **Gemma 4 12B (open, 12B) is competitive with the closed models.** Zero-shot and density-definition Experiment A give the lowest count error of any run without examples or a YOLO count (MAE 142.88 and 144.78); only some GPT runs and Claude Sonnet's 5-shot B are lower, and the density definition lifts its accuracy by 5.1 points (73.50% → 78.56%, the largest gain of any model; the same wording cost Gemma 3 22 points). The YOLO count did **not** help it (it hurts in all three conditions), and in 5-shot B its direct answers stay far too low on big crowds (median 540 against a true 1,558 above 1,000 people). Chain of thought (400-image subset, reported separately in [`gemma4/Chain_of_Thought/`](gemma4/Chain_of_Thought/Gemma4_ChainOfThought_Findings.md) and its [reasoning patterns](gemma4/Chain_of_Thought/Gemma4_ReasoningPatterns.md) and [with vs without the YOLO count](gemma4/Chain_of_Thought/Gemma4_CoT_YOLO_Count_Effect.md)) improves density accuracy only where no class definition is given (+2.5 to +9.5 points), adds nothing when the definition is present, and makes counts worse at about 150 times the generated tokens.
 - **Always predicting "High" already scores 66.44%** on density, so density accuracy has to be read against that baseline.
 
 ### Fine-tuned models (density classification only)
@@ -122,13 +124,13 @@ Image in, one word out (Low / Medium / High); no counts, no YOLO, no reasoning. 
 ```
 crowd-density-vlm/
 ├── README.md                 this file
-├── docs/                     experiment design, how to reproduce, roadmap
+├── docs/                     all findings, experiment design, how to reproduce, roadmap
 ├── prompts/                  exact prompt text for each of the six conditions
 ├── data/                     README (how to obtain the data) + test_labels.csv (ground truth + YOLO count, 1,600 rows)
 ├── support_mapping/          support_mapping.csv: the five support examples used for every test image
-├── yolo/                     YOLO baseline predictions / evaluation (+ README with a known issue)
+├── yolo/                     YOLO baseline predictions / evaluation (+ README on the 300-box limit)
 ├── pipeline/                 notebooks that produced the YOLO predictions and the support mapping
-├── qwen/  llava/  gemma/  gemma4/  gemma4_runpod/  gpt/  claude_haiku/  claude_sonnet/  gemini/
+├── qwen/  llava/  gemma/  gemma4/  gemma4_runpod/  gpt/  claude_haiku/  claude_sonnet/
 │   ├── Five_Shot/            notebooks, raw + evaluated CSVs, figures, findings (.md)
 │   ├── Zero_Shot/
 │   └── Zero_Shot_Density/
@@ -167,8 +169,8 @@ See [docs/reproducing.md](docs/reproducing.md). In short: obtain JHU-CROWD++ ([d
 
 ## Known issues
 
-1. **The YOLO count appears to be capped at 300.** No test image has a YOLO count above 300, 135 images are at exactly 300, and 99.3% of those have a true count above 300 (median 759). The inference notebook ([`pipeline/Phase4_YOLO_Inference.ipynb`](pipeline/Phase4_YOLO_Inference.ipynb)) calls `model.predict(..., conf=0.25)` without `max_det`, and the Ultralytics default is 300 detections per image — the likely cause (see [yolo/README.md](yolo/README.md)). This affects the YOLO baseline and **every Experiment B**. It has not been fixed or re-run.
-2. **GPT-6.1 Terra is not deterministic** (no `temperature` in reasoning mode) and each condition was run once; run-to-run variance is unmeasured. This matters most for small differences, e.g. the GPT density-definition counting change.
+1. **The first YOLO run was cut at 300 boxes per image; fixed.** The inference notebook ([`pipeline/Phase4_YOLO_Inference.ipynb`](pipeline/Phase4_YOLO_Inference.ipynb)) does not set `max_det`, so the Ultralytics default of 300 applied and 135 test images had exactly 300. Running YOLO again without the limit changed 133 counts and the baseline (MAE 241.87 → 223.84). The Experiment B answers of all seven prompted models were re-run for those images ([`scripts/yolo_cap_rerun/`](scripts/yolo_cap_rerun/)). The closed models are not deterministic: of unchanged requests re-asked as a check, Claude returned the same count in only 40 of 120 and GPT in 16 of 60, so part of their old/new difference is run-to-run variation. The capped counts are kept in [`yolo/yolo_predictions_capped300.csv`](yolo/yolo_predictions_capped300.csv).
+2. **GPT-6.1 Terra is not deterministic** (no `temperature` in reasoning mode) and each condition was run once; run-to-run variance was only spot-checked (Known issue 1). This matters most for small differences, e.g. the GPT density-definition counting change.
 3. **Token prices** used for GPT cost figures are third-party-reported and unverified.
 4. `qwen/Zero_Shot_Density/` has no `*_evaluated.csv` for Experiment A (`summarize_results.py` recomputes it from the raw CSV).
 5. Some notebooks (Qwen and Gemma 5-shot / zero-shot, LLaVA 5-shot B) are not in this repository yet; they live in the author's original `notebooks/` folder.

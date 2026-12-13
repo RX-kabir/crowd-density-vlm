@@ -2,14 +2,16 @@
 
 **Status:** Complete on the full 1600-image test set.
 
+> **Updated 13 December 2026 (YOLO limit fixed).** The first YOLO run was cut at 300 boxes per image. The counts are now uncapped (YOLO alone: MAE 223.84, RMSE 710.56, MAPE 48.98%), the Experiment B answers for the 133 images whose count changed were re-run and merged, and the Experiment B numbers below are the new ones.
+
 ---
 
 ## 1. Headline Results
 
 | Metric | Old Prompt | New Prompt (with definition) |
 |---|---|---|
-| MAE | 262.36 | 258.27 |
-| RMSE | 922.89 | 909.44 |
+| MAE | 248.52 | 241.81 |
+| RMSE | 906.20 | 889.40 |
 | Density Accuracy | 65.81% | 66.69% |
 | Density F1 | 55.71% | 58.40% |
 
@@ -29,7 +31,7 @@ Image-level tracking: 38 flipped wrong→correct, 24 flipped correct→wrong. Mc
 
 ## 3. Counting: Small but Statistically Significant Improvement
 
-MAE barely moves (262.36 → 258.27), but a paired test says this is real: **Wilcoxon p = 3.1×10⁻¹⁴**. A small, highly consistent shift across many images, not driven by a few large changes.
+MAE barely moves (248.52 → 241.81), but a paired test says this is real: **Wilcoxon p = 4.2×10⁻¹¹**. A small, highly consistent shift across many images, not driven by a few large changes.
 
 ---
 
@@ -37,7 +39,7 @@ MAE barely moves (262.36 → 258.27), but a paired test says this is real: **Wil
 
 | | Old Prompt | New Prompt |
 |---|---|---|
-| Exact YOLO echo rate | 46.2% | **57.9%** |
+| Exact YOLO echo rate | 47.1% | **57.7%** |
 
 Adding the density definition made the system prompt substantially longer and more complex. One plausible mechanism for the pattern in Sections 2–3: the model appears to lean *more* on the YOLO count as a shortcut under this longer prompt, which would explain a modest but consistent counting improvement (more reliance on YOLO's generally-adequate number) alongside a weaker density effect (less attention available for applying the new definition thoughtfully when more of the response is effectively "copy the given number"). This is a hypothesis suggested by the data, not a directly proven mechanism — worth flagging as such if included in the paper.
 
@@ -48,8 +50,8 @@ Adding the density definition made the system prompt substantially longer and mo
 | Density | n | MAE | Bias |
 |---|---|---|---|
 | Low | 222 | 33.9 | −28.1 |
-| Medium | 315 | 86.5 | −59.3 |
-| High | 1063 | 356.0 | −250.3 |
+| Medium | 315 | 84.6 | −57.4 |
+| High | 1063 | 331.8 | −226.1 |
 
 Broadly similar shape to the old prompt's B results — undercounting bias growing with density, consistent with continued reliance on YOLO's own undercounting tendency.
 
@@ -63,7 +65,7 @@ Broadly similar shape to the old prompt's B results — undercounting bias growi
 | 814 | 8,994 | 6 | 6 | 8,988 |
 | 3178 | 7,560 | 10 | 9 | 7,550 |
 | 4056 | 6,660 | 10 | 10 | 6,650 |
-| 3539 | 6,757 | 300 | 300 | 6,457 |
+| 4159 | 6,210 | 55 | 55 | 6,155 |
 
 Every worst case except 3411 is an exact or near-exact YOLO echo. **Image 3411 again produces 21,482** — now a tenth confirmed instance of this anomaly across the project, occurring under the density-definition prompt as well, with an accurate YOLO count (110) supplied and ignored.
 
@@ -71,7 +73,7 @@ Every worst case except 3411 is an exact or near-exact YOLO echo. **Image 3411 a
 
 ## 7. Density-Definition A vs. B (Internal Comparison)
 
-Within the density-definition prompt itself, B still shows a large, highly significant counting improvement over A (Wilcoxon p = 4.6×10⁻³⁷, mean absolute error 694.18 → 258.27) — confirming the core A-vs-B pattern established throughout this project holds under the new prompt too.
+Within the density-definition prompt itself, B still shows a large, highly significant counting improvement over A (Wilcoxon p = 2.0×10⁻⁴², mean absolute error 694.18 → 241.81) — confirming the core A-vs-B pattern established throughout this project holds under the new prompt too.
 
 ---
 

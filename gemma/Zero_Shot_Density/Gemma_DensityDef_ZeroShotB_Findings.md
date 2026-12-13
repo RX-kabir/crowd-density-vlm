@@ -2,16 +2,18 @@
 
 **Status:** Complete on the full 1600-image test set. Result: a severe, highly significant density degradation — worse even than Experiment A's already-severe collapse.
 
+> **Updated 13 December 2026 (YOLO limit fixed).** The first YOLO run was cut at 300 boxes per image. The counts are now uncapped (YOLO alone: MAE 223.84, RMSE 710.56, MAPE 48.98%), the Experiment B answers for the 133 images whose count changed were re-run and merged, and the Experiment B numbers below are the new ones.
+
 ---
 
 ## 1. Headline Results
 
 | Metric | Old Prompt | New Prompt (with definition) |
 |---|---|---|
-| MAE | 234.54 | 245.46 |
-| RMSE | 882.49 | 926.05 |
-| Density Accuracy | **64.69%** | **37.44%** |
-| Density F1 | 63.28% | 36.35% |
+| MAE | 222.54 | 232.01 |
+| RMSE | 867.36 | 910.75 |
+| Density Accuracy | **64.62%** | **37.31%** |
+| Density F1 | 63.23% | 36.19% |
 
 ---
 
@@ -21,9 +23,9 @@
 |---|---|---|
 | Low | 1.8% | **0.0%** |
 | Medium | 67.0% | **94.0%** |
-| High | 77.1% | **28.5%** |
+| High | 77.0% | **28.3%** |
 
-Predicted-density distribution collapsed almost entirely to two categories: 1,276 of 1,600 predictions (79.75%) are "Medium," 324 are "High," and **zero are "Low."** McNemar's exact test on the flips (90 wrong→correct, 526 correct→wrong): **p = 7.36×10⁻⁷⁶** — an even more extreme result than Experiment A's already-overwhelming p = 1.1×10⁻⁵⁶, and the single most statistically extreme result anywhere in this project's density-definition study.
+Predicted-density distribution collapsed almost entirely to two categories: 1,278 of 1,600 predictions (79.9%) are "Medium," 322 are "High," and **zero are "Low."** McNemar's exact test on the flips (90 wrong→correct, 527 correct→wrong): **p = 4.3×10⁻⁷⁶** — an even more extreme result than Experiment A's already-overwhelming p = 1.1×10⁻⁵⁶, and the single most statistically extreme result anywhere in this project's density-definition study.
 
 ---
 
@@ -35,7 +37,7 @@ Before this run, the open question was whether a concrete YOLO count might count
 
 ## 4. Counting: Small but Statistically Significant Change
 
-MAE increases slightly (234.54 → 245.46); a paired test confirms this is a real, if practically minor, effect (Wilcoxon p = 6.3×10⁻¹¹) — consistent with a broad, small, systematic shift across many images from the longer prompt, similar in character to the tiny-but-significant counting shifts observed in the other two models' density-definition tests.
+MAE increases slightly (222.54 → 232.01); a paired test confirms this is a real, if practically minor, effect (Wilcoxon p = 4.7×10⁻⁶) — consistent with a broad, small, systematic shift across many images from the longer prompt, similar in character to the tiny-but-significant counting shifts observed in the other two models' density-definition tests.
 
 ---
 
